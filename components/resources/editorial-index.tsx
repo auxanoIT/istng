@@ -12,7 +12,7 @@ export async function EditorialIndex({ section }: { section: EditorialSection })
   const posts = await getEditorialIndex(section);
   const config = editorialSections[section];
   if (section === "insights") return <>
-    <ResourceIntro {...config} />
+    <ResourceIntro {...config} description="Explore energy and technology, one topic at a time." hideLabel />
     <section className="bg-brand-surface py-12 sm:py-20"><Container>
       <InsightTopicNavigation posts={posts} />
     </Container></section>
