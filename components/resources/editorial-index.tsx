@@ -11,17 +11,20 @@ import { getArticleTopic } from "@/data/insight-topics";
 export async function EditorialIndex({ section }: { section: EditorialSection }) {
   const posts = await getEditorialIndex(section);
   const config = editorialSections[section];
-  const featured = section === "insights" ? posts.find(post => post.isPillarGuide && !post.cluster) ?? posts[0] : undefined;
-  const items = featured ? posts.filter(post => post.slug !== featured.slug) : posts;
+  if (section === "insights") return <>
+    <ResourceIntro {...config} />
+    <section className="bg-brand-surface py-12 sm:py-20"><Container>
+      <InsightTopicNavigation posts={posts} />
+    </Container></section>
+  </>;
+  const items = posts;
   const groups = section === "knowledge-centre"
     ? Object.keys(knowledgeKinds).map(kind => ({ label: kind === "faq" ? "Frequently asked questions" : kind === "glossary" ? "Glossary" : "Explainers", posts: items.filter(post => (post.entryKind ?? "faq") === kind) }))
     : [{ label: section === "guides" ? "Browse guides" : "More articles", posts: items }];
   return <>
     <ResourceIntro {...config} />
     <section className="bg-brand-surface py-12 sm:py-20"><Container>
-      {section === "insights" && <InsightTopicNavigation posts={posts} />}
-      {featured && <EditorialCardView section={section} post={featured} featured />}
-      {groups.filter(group => group.posts.length > 0).map(group => <div key={group.label} className={featured ? "mt-14" : "mb-12 last:mb-0"}>
+      {groups.filter(group => group.posts.length > 0).map(group => <div key={group.label} className="mb-12 last:mb-0">
         <h2 className="mb-6 text-3xl font-semibold tracking-tight text-brand-navy">{group.label}</h2>
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{group.posts.map(post => <li key={post.slug}><EditorialCardView section={section} post={post} /></li>)}</ul>
       </div>)}
