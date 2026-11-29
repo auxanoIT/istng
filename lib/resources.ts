@@ -15,7 +15,7 @@ export type PlanningResource = Pick<BlogPost, "title" | "slug" | "excerpt" | "se
   instructions?: string;
   file?: { url: string; originalFilename?: string; size?: number; mimeType?: string };
 };
-export type ResourceCard = { title: string; slug: string; excerpt?: string; section: ResourceSection; image?: ServiceNavMedia };
+export type ResourceCard = { topic?: string; title: string; slug: string; excerpt?: string; section: ResourceSection; image?: ServiceNavMedia };
 type SitemapResource = Pick<ResourceCard, "title" | "slug" | "section"> & Pick<BlogPost, "topic" | "cluster" | "relatedService" | "relatedServices"> & { image?: string; images?: string[]; updatedAt?: string };
 export type InsightCluster = { title: string; slug: string; topic: string; description: string };
 

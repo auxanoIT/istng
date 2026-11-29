@@ -11,8 +11,8 @@ import { getArticleTopic } from "@/data/insight-topics";
 export async function EditorialIndex({ section }: { section: EditorialSection }) {
   const posts = await getEditorialIndex(section);
   const config = editorialSections[section];
-  const featured = section === "insights" ? posts[0] : undefined;
-  const items = featured ? posts.slice(1) : posts;
+  const featured = section === "insights" ? posts.find(post => post.isPillarGuide && !post.cluster) ?? posts[0] : undefined;
+  const items = featured ? posts.filter(post => post.slug !== featured.slug) : posts;
   const groups = section === "knowledge-centre"
     ? Object.keys(knowledgeKinds).map(kind => ({ label: kind === "faq" ? "Frequently asked questions" : kind === "glossary" ? "Glossary" : "Explainers", posts: items.filter(post => (post.entryKind ?? "faq") === kind) }))
     : [{ label: section === "guides" ? "Browse guides" : "More articles", posts: items }];
@@ -33,7 +33,7 @@ export async function EditorialIndex({ section }: { section: EditorialSection })
 export function EditorialCardView({ post, section, featured }: { post: EditorialCard; section: EditorialSection; featured?: boolean }) {
   const label = section === "knowledge-centre" && post.entryKind ? knowledgeKinds[post.entryKind] : post.category === "General" ? getArticleTopic(post)?.title ?? post.category : post.category;
   const Heading = featured ? "h2" : "h3";
-  return <Link href={resourcePath(section, post.slug)} className={`group block h-full overflow-hidden rounded-xl border border-brand-border bg-white transition hover:border-brand-orange ${featured ? "lg:grid lg:grid-cols-[1.15fr_1fr]" : ""}`}>
+  return <Link href={resourcePath(section, post.slug, post.topic)} className={`group block h-full overflow-hidden rounded-xl border border-brand-border bg-white transition hover:border-brand-orange ${featured ? "lg:grid lg:grid-cols-[1.15fr_1fr]" : ""}`}>
     {(post.coverImage?.src || featured) && <div className={`relative flex items-center justify-center bg-brand-navy text-white ${featured ? "min-h-52" : "aspect-[16/9]"}`}>
       {post.coverImage?.src
         ? <Image src={post.coverImage.src} alt={post.coverImage.alt || ""} fill sizes={featured ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 33vw, 100vw"} className="object-cover" />

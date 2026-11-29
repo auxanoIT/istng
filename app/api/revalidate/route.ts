@@ -8,6 +8,7 @@ type RevalidateBody = {
   _type?: string;
   slug?: string | { current?: string };
   previousSlug?: string;
+  topic?: string;
   paths?: string[];
   tags?: string[];
 };
@@ -63,8 +64,8 @@ export async function POST(request: NextRequest) {
   ]);
   const paths = new Set([
     ...(body.paths ?? []),
-    ...getPathsForDocument(body._type, slug),
-    ...getPathsForDocument(body._type, body.previousSlug),
+    ...getPathsForDocument(body._type, slug, body.topic),
+    ...getPathsForDocument(body._type, body.previousSlug, body.topic),
   ]);
 
   if (!tags.size && !paths.size) {
@@ -98,7 +99,7 @@ function getSlug(slug: RevalidateBody["slug"]) {
   return slug?.current;
 }
 
-function getPathsForDocument(type?: string, slug?: string) {
+function getPathsForDocument(type?: string, slug?: string, topic?: string) {
   if (!type) {
     return [];
   }
@@ -117,7 +118,7 @@ function getPathsForDocument(type?: string, slug?: string) {
     case "testimonial":
       return [slug && slug !== "home" ? `/${slug}` : "/"].filter(isPath);
     case "post":
-      return ["/resources/insights", "/sitemap.xml", slug ? `/resources/insights/${slug}` : null].filter(isPath);
+      return ["/resources/insights", "/sitemap.xml", topic ? `/resources/insights/${topic}` : null, topic && slug ? `/resources/insights/${topic}/${slug}` : null, slug ? `/resources/insights/${slug}` : null].filter(isPath);
     case "insightCluster":
       return ["/resources/insights", "/sitemap.xml"];
     case "technicalGuide":

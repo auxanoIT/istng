@@ -4,6 +4,16 @@ import { readFileSync } from 'node:fs';
 import { parse, evaluate } from 'groq-js';
 import { typescriptLoader } from './helpers/load-typescript.mjs';
 const load=typescriptLoader();
+const {resourcePath}=load('data/resource-sections.ts');
+
+test('article canonicals are nested under their Sanity topic without changing other resource routes',()=>{
+ assert.equal(resourcePath('insights','solar-guide-basic-overview','solar-energy'),'/resources/insights/solar-energy/solar-guide-basic-overview');
+ assert.equal(resourcePath('insights','battery-sizing','solar-energy'),'/resources/insights/solar-energy/battery-sizing');
+ assert.equal(resourcePath('insights','fibre-planning','network-structured-cabling'),'/resources/insights/network-structured-cabling/fibre-planning');
+ assert.equal(resourcePath('insights'),'/resources/insights');
+ assert.equal(resourcePath('guides','assessment','solar-energy'),'/resources/guides/assessment');
+ assert.equal(resourcePath('downloads','checklist'),'/resources/downloads/checklist');
+});
 const {solutionPillars}=load('data/enterprise-solutions.ts');
 const {resourceServiceOptions}=load('data/resource-relationships.ts');
 const {serviceResourceClusters,resourceClusterForValue}=load('data/service-resource-clusters.ts');
@@ -34,11 +44,12 @@ const source=readFileSync(new URL('../sanity/lib/queries.ts',import.meta.url),'u
 function query(name){const tick=String.fromCharCode(96),marker='const '+name+' = groq'+tick,start=source.indexOf(marker);assert.ok(start>=0);return source.slice(start+marker.length,source.indexOf(tick,start+marker.length)).replace('${editorialFields}',()=>query('editorialFields'));}
 
 test('topic and pillar fields reach article lists, detail pages and published sitemap records',async()=>{
- const dataset=[{_id:'solar',_type:'post',title:'Solar guide',slug:{current:'solar-guide'},topic:'solar-energy',isPillarGuide:true,relatedService:'solar-energy/battery-storage',relatedServices:['/services/solar-energy/battery-storage'],body:[]},{_id:'security',_type:'post',title:'CCTV',slug:{current:'cctv'},topic:'security-surveillance'},{_id:'drafts.unpublished',_type:'post',title:'Draft guide',slug:{current:'draft-guide'},topic:'solar-energy'}];
+ const dataset=[{_id:'solar',_type:'post',title:'Solar guide',slug:{current:'solar-guide'},previousSlugs:['old-solar-guide'],topic:'solar-energy',isPillarGuide:true,relatedService:'solar-energy/battery-storage',relatedServices:['/services/solar-energy/battery-storage'],body:[]},{_id:'security',_type:'post',title:'CCTV',slug:{current:'cctv'},topic:'security-surveillance'},{_id:'drafts.unpublished',_type:'post',title:'Draft guide',slug:{current:'draft-guide'},topic:'solar-energy'}];
  const run=async(name,params={})=>(await evaluate(parse(query(name)),{dataset,params})).get();
  const index=await run('editorialIndexQuery',{type:'post'}),detail=await run('editorialArticleQuery',{type:'post',slug:'solar-guide'}),sitemap=await run('resourceSitemapQuery');
  assert.equal(index.find(x=>x.slug==='solar-guide').isPillarGuide,true);assert.equal(detail.topic,'solar-energy');assert.equal(detail.isPillarGuide,true);
  assert.equal(sitemap.some(x=>x.slug==='draft-guide'),false);assert.equal(sitemap.find(x=>x.slug==='solar-guide').topic,'solar-energy');
+ assert.equal((await run('editorialArticleQuery',{type:'post',slug:'old-solar-guide'})).slug,'solar-guide');
  const activeHubs=insightTopics.filter(t=>sitemap.some(r=>r.section==='insights'&&getArticleTopic(r)?.slug===t.slug));assert.equal(activeHubs.length,2);assert.ok(activeHubs.some(t=>t.slug==='solar-energy'));assert.ok(!activeHubs.some(t=>t.slug==='it-services-support'));
 });
 

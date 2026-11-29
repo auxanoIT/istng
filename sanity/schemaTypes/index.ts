@@ -854,9 +854,11 @@ const post = defineType({
       name: "slug",
       title: "Slug",
       type: "slug",
+      description: "The final part of the URL. For Insights articles with Main Service Topic set, the address is /resources/insights/{main-service-topic}/{slug}.",
       options: { source: "title" },
       validation: (rule) => rule.required().custom((value, context) => context.document?._type === "post" && insightTopics.some(topic => topic.slug === value?.current) ? "This slug is reserved for a service topic hub. Use a specific article slug." : true),
     }),
+    defineField({ name: "previousSlugs", title: "Previous Article Slugs", type: "array", hidden: ({ document }) => document?._type !== "post", of: [defineArrayMember({ type: "string" })], description: "When changing an article slug, add its old slug here so existing links redirect to the new address. Do not include the full URL.", validation: rule => rule.unique() }),
     defineField({ name: "category", title: "Category", description: "Optional reader-facing label. The main service topic below controls the article hub.", type: "string" }),
     defineField({
       name: "topic", title: "Main Service Topic", type: "string",

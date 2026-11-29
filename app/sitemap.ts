@@ -68,7 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(Object.keys(resourceSections) as ResourceSection[]).filter(section => resources.some(resource => resource.section === section)).map(section => ({ path: resourcePath(section), images: resources.filter(resource => resource.section === section).flatMap(resource => resource.image ? [resource.image] : []) })),
     ...insightTopics.filter(topic => resources.some(resource => resource.section === "insights" && getArticleTopic(resource)?.slug === topic.slug)).map(topic => ({ path: insightTopicPath(topic.slug) })),
     ...resources.filter(resource => resource.section === "insights" && getArticleCluster(resource)).map(resource => ({ path: insightClusterPath(resource.cluster!.topic, resource.cluster!.slug) })),
-    ...resources.map(resource => ({ path: resourcePath(resource.section,resource.slug), images: resource.images ?? (resource.image ? [resource.image] : []), updatedAt: resource.updatedAt })),
+    ...resources.map(resource => ({ path: resourcePath(resource.section,resource.slug,resource.topic), images: resource.images ?? (resource.image ? [resource.image] : []), updatedAt: resource.updatedAt })),
   ];
   const unique = new Map<string,Entry>();
   for (const entry of entries) {

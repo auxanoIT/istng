@@ -256,7 +256,7 @@ export type BlogPost = {
   relatedService?: string;
   relatedServices?: string[];
   relatedIndustries?: string[];
-  relatedReading?: { title: string; slug: string; section: "insights" | "guides" | "knowledge-centre" }[];
+  relatedReading?: { topic?: string; title: string; slug: string; section: "insights" | "guides" | "knowledge-centre" }[];
   entryKind?: "faq" | "explainer" | "glossary";
   seo?: { metaTitle?: string; metaDescription?: string };
   updatedAt?: string;
@@ -272,7 +272,7 @@ export type BlogPost = {
   body: BlogBodyBlock[];
 };
 
-export type RelatedServicePost = Pick<BlogPost, "title" | "slug" | "coverImage" | "publishedAt">;
+export type RelatedServicePost = Pick<BlogPost, "title" | "slug" | "topic" | "coverImage" | "publishedAt">;
 
 export type BlogBodyBlock =
   | string
