@@ -18,7 +18,7 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
   if (!getInsightTopic(slug)) {
     const post = await getEditorialArticle("insights", slug);
-    if (post?.topic) permanentRedirect(resourcePath("insights", post.slug, post.topic));
+    if (post?.topic) permanentRedirect(resourcePath("insights", post.slug, post.topic, post.cluster));
   }
   return getInsightTopic(slug) ? <InsightTopicPage slug={slug} /> : <EditorialArticle section="insights" slug={slug} />;
 }

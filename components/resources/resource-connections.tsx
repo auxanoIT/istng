@@ -21,7 +21,7 @@ export function ResourceConnections({ resource, legacyService }: {
     .map(({ title, value }) => ({ title, href: value }));
   if (legacyService && !services.some(item => item.href === legacyService.href)) services.push(legacyService);
   const groups = [
-    { title: "Keep reading", links: reading.map(item => ({ title: item.title, href: resourcePath(item.section, item.slug, item.topic) })) },
+    { title: "Keep reading", links: reading.map(item => ({ title: item.title, href: resourcePath(item.section, item.slug, item.topic, item.cluster) })) },
     { title: "Relevant industries", links: industries },
     { title: "Related solutions", links: services },
   ].filter(group => group.links.length);
@@ -45,7 +45,7 @@ export async function ContextualResources({ industry, service }: { industry?: st
     ...relatedServices.map(card => ({ ...card, category: "Related service", action: "Explore service" })),
     ...cards.slice(0, relatedServices.length ? 3 : 6).map(card => {
       const words = (card.excerpt || "Practical guidance to help you plan your next project.").trim().split(/\s+/);
-      return { title: card.title, href: resourcePath(card.section, card.slug, card.topic), description: words.length > 20 ? words.slice(0, 20).join(" ") + "…" : words.join(" "), image: card.image?.src ? card.image : undefined, category: resourceSections[card.section].title, action: "View resource" };
+      return { title: card.title, href: resourcePath(card.section, card.slug, card.topic, card.cluster), description: words.length > 20 ? words.slice(0, 20).join(" ") + "…" : words.join(" "), image: card.image?.src ? card.image : undefined, category: resourceSections[card.section].title, action: "View resource" };
     }),
   ];
   if (!items.length) return null;

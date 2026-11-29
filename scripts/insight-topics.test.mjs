@@ -8,6 +8,8 @@ const {resourcePath}=load('data/resource-sections.ts');
 
 test('article canonicals are nested under their Sanity topic without changing other resource routes',()=>{
  assert.equal(resourcePath('insights','solar-guide-basic-overview','solar-energy'),'/resources/insights/solar-energy/solar-guide-basic-overview');
+ assert.equal(resourcePath('insights','solar-installation-cost-nigeria','solar-energy',{slug:'costs-buying',topic:'solar-energy'}),'/resources/insights/solar-energy/costs-buying/solar-installation-cost-nigeria');
+ assert.equal(resourcePath('insights','battery-sizing','solar-energy',{slug:'equipment',topic:'network-structured-cabling'}),'/resources/insights/solar-energy/battery-sizing');
  assert.equal(resourcePath('insights','battery-sizing','solar-energy'),'/resources/insights/solar-energy/battery-sizing');
  assert.equal(resourcePath('insights','fibre-planning','network-structured-cabling'),'/resources/insights/network-structured-cabling/fibre-planning');
  assert.equal(resourcePath('insights'),'/resources/insights');

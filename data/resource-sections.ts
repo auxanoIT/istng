@@ -13,7 +13,7 @@ export type PlanningSection = keyof typeof planningSections;
 export type ResourceSection = EditorialSection | PlanningSection;
 
 export const resourceSections = { ...editorialSections, ...planningSections };
-export const resourcePath = (section: ResourceSection, slug?: string, topic?: string) =>
-  `/resources/${section}${section === "insights" && slug && topic ? `/${encodeURIComponent(topic)}` : ""}${slug ? `/${encodeURIComponent(slug)}` : ""}`;
+export const resourcePath = (section: ResourceSection, slug?: string, topic?: string, cluster?: { slug: string; topic: string }) =>
+  `/resources/${section}${section === "insights" && slug && topic ? `/${encodeURIComponent(topic)}` : ""}${section === "insights" && slug && topic && cluster?.topic === topic ? `/${encodeURIComponent(cluster.slug)}` : ""}${slug ? `/${encodeURIComponent(slug)}` : ""}`;
 
 export const knowledgeKinds = { faq: "Frequently Asked Question", explainer: "Explainer", glossary: "Glossary Term" } as const;

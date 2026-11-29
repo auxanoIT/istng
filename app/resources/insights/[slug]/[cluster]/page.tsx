@@ -16,6 +16,6 @@ export async function generateMetadata({ params }: Props) {
 export default async function Page({ params }: Props) {
   const { slug, cluster } = await params;
   const post = await getEditorialArticle("insights", cluster);
-  if (post?.topic === slug && post.slug !== cluster) permanentRedirect(resourcePath("insights", post.slug, post.topic));
+  if (post?.topic === slug && (post.slug !== cluster || post.cluster?.topic === slug)) permanentRedirect(resourcePath("insights", post.slug, post.topic, post.cluster));
   return post?.topic === slug ? <EditorialArticle section="insights" slug={cluster} /> : <InsightTopicPage slug={slug} clusterSlug={cluster} />;
 }

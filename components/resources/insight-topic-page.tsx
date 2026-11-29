@@ -34,7 +34,7 @@ export async function InsightTopicPage({ slug, clusterSlug }: { slug: string; cl
   const path = cluster ? insightClusterPath(slug, cluster.slug) : insightTopicPath(slug);
   return <>
     <JsonLd data={[
-      { "@context": "https://schema.org", "@type": "CollectionPage", name: `${title} Insights`, description, url: absoluteUrl(path), ...(posts.length ? { mainEntity: { "@type": "ItemList", itemListElement: posts.map((post, index) => ({ "@type": "ListItem", position: index + 1, name: post.title, url: absoluteUrl(resourcePath("insights", post.slug, post.topic)) })) } } : {}) },
+      { "@context": "https://schema.org", "@type": "CollectionPage", name: `${title} Insights`, description, url: absoluteUrl(path), ...(posts.length ? { mainEntity: { "@type": "ItemList", itemListElement: posts.map((post, index) => ({ "@type": "ListItem", position: index + 1, name: post.title, url: absoluteUrl(resourcePath("insights", post.slug, post.topic, post.cluster)) })) } } : {}) },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
         { "@type": "ListItem", position: 2, name: "Insights & Articles", item: absoluteUrl("/resources/insights") },

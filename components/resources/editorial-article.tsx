@@ -34,7 +34,7 @@ export async function getEditorialMetadata(section: EditorialSection, slug: stri
   return buildMetadata({
     title: post.seo?.metaTitle || post.title,
     description: post.seo?.metaDescription || post.excerpt,
-    path: resourcePath(section, post.slug, post.topic),
+    path: resourcePath(section, post.slug, post.topic, post.cluster),
     type: "article",
     publishedTime: post.publishedAt,
     modifiedTime: post.updatedAt ?? post.publishedAt,
@@ -85,8 +85,8 @@ export async function EditorialArticle({ section, slug }: { section: EditorialSe
             image: post.coverImage
               ? absoluteUrl(post.coverImage.src)
               : undefined,
-            url: absoluteUrl(resourcePath(section, post.slug, post.topic)),
-            mainEntityOfPage: absoluteUrl(resourcePath(section, post.slug, post.topic)),
+            url: absoluteUrl(resourcePath(section, post.slug, post.topic, post.cluster)),
+            mainEntityOfPage: absoluteUrl(resourcePath(section, post.slug, post.topic, post.cluster)),
             author: {
               "@type": post.author && post.author !== "Integrated Solutions Technology" ? "Person" : "Organization",
               name: post.author ?? "Integrated Solutions Technology",
@@ -133,7 +133,7 @@ export async function EditorialArticle({ section, slug }: { section: EditorialSe
                 "@type": "ListItem",
                 position: cluster ? 5 : topic ? 4 : 3,
                 name: post.title,
-                item: absoluteUrl(resourcePath(section, post.slug, post.topic)),
+                item: absoluteUrl(resourcePath(section, post.slug, post.topic, post.cluster)),
               },
             ],
           },
@@ -234,7 +234,7 @@ export async function EditorialArticle({ section, slug }: { section: EditorialSe
               {topicReading.length > 0 && <aside className="mt-12 border-t border-brand-border pt-7" aria-labelledby="topic-reading-title">
                 <h2 id="topic-reading-title" className="text-xl font-semibold text-brand-navy">More in {cluster?.title ?? topic?.title}</h2>
                 <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{topicReading.map(item => <li key={item.slug}>
-                  <Link href={resourcePath("insights", item.slug, item.topic)} className="block h-full rounded border border-brand-border bg-white p-5 transition-colors hover:border-brand-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy">
+                  <Link href={resourcePath("insights", item.slug, item.topic, item.cluster)} className="block h-full rounded border border-brand-border bg-white p-5 transition-colors hover:border-brand-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy">
                     <h3 className="font-semibold leading-6 text-brand-navy">{item.title}</h3>
                     {item.excerpt && <p className="mt-3 line-clamp-2 text-sm leading-6 text-brand-support">{item.excerpt}</p>}
                   </Link>

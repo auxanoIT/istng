@@ -854,7 +854,7 @@ const post = defineType({
       name: "slug",
       title: "Slug",
       type: "slug",
-      description: "The final part of the URL. For Insights articles with Main Service Topic set, the address is /resources/insights/{main-service-topic}/{slug}.",
+      description: "The final part of the URL. For Insights articles with Main Service Topic set, the address is /resources/insights/{main-service-topic}/{topic-cluster}/{slug} when a Topic Cluster is selected; overview guides without a cluster use /resources/insights/{main-service-topic}/{slug}.",
       options: { source: "title" },
       validation: (rule) => rule.required().custom((value, context) => context.document?._type === "post" && insightTopics.some(topic => topic.slug === value?.current) ? "This slug is reserved for a service topic hub. Use a specific article slug." : true),
     }),
