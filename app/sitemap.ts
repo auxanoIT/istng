@@ -22,6 +22,10 @@ import { getArticleCluster, getArticleTopic, insightClusterPath, insightTopicPat
 import { getIndustryEditorial } from "@/data/industry-editorial";
 import { industryEditorialImage, industrySolutionImage } from "@/data/industry-section-images";
 
+// Refresh the route itself when editors publish resources, including API imports.
+// Cached content fetches alone must not leave the XML frozen at deployment time.
+export const revalidate = 60;
+
 type Entry = { path: string; images?: string[]; updatedAt?: string };
 const imageUrl = (value: unknown): value is string => typeof value === "string" && /\.(?:webp|avif|png|jpe?g)(?:\?.*)?$/i.test(value) && (value.startsWith("/") || value.startsWith("https://"));
 function contentImages(value: unknown): string[] {
