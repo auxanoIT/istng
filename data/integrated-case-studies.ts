@@ -55,7 +55,7 @@ export const integratedCaseStudies: CaseStudy[] = [...records, ...austinRecords]
     textOnly: !photos.length,
     image: illustration ?? photos[0],
     imageIsIllustrative: Boolean(illustration),
-    imageCaption: illustration ? "AI-generated illustration" : "",
+    imageCaption: "",
     gallery: (illustration ? photos : photos.slice(1)).map(image => ({ ...image, caption: image.alt })),
     ...(confirmedMedia ? { ...confirmedMedia, textOnly: false, imageIsIllustrative: false, imageCaption: "" } : {}),
   };
