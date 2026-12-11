@@ -210,6 +210,8 @@ export type ResourceGroup = {
 };
 
 export type CaseStudy = {
+  imageFit?: "cover" | "contain";
+  video?: { src: string; title: string; poster?: ServiceNavMedia; aspectRatio?: "16/9" | "9/16" };
   category?: string;
   projectPeriod?: string;
   imageCaption?: string;

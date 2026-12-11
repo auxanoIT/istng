@@ -768,6 +768,13 @@ const caseStudy = defineType({
         }),
       ],
     }),
+    defineField({ name: "imageFit", title: "Image framing", type: "string", options: { list: [{ title: "Fill the image area", value: "cover" }, { title: "Show the whole installation", value: "contain" }] }, description: "Use whole installation for portrait equipment photographs so the inverter and batteries remain visible." }),
+    defineField({ name: "video", title: "Installation video", type: "object", fields: [
+      defineField({ name: "src", title: "Cloudinary video URL", type: "url", validation: rule => rule.uri({ scheme: ["https"] }).custom(value => !value || /^https:\/\/res\.cloudinary\.com\/dnqn2cs4e\/video\/upload\//.test(value) ? true : "Use the Integrated Solutions Cloudinary video delivery URL." ) }),
+      defineField({ name: "title", title: "Video description", type: "string" }),
+      defineField({ name: "poster", title: "Preview image", type: "image", fields: [defineField({ name: "alt", title: "Alt text", type: "string" })] }),
+      defineField({ name: "aspectRatio", title: "Video orientation", type: "string", options: { list: [{ title: "Landscape", value: "16/9" }, { title: "Portrait", value: "9/16" }] } }),
+    ], description: "The website shows a preview and loads the video when the visitor presses play." }),
     defineField({ name: "imageCaption", title: "Image caption", type: "string", description: "State when a related portfolio installation illustrates the scope rather than showing this specific site." }),
     defineField({ name: "gallery", title: "Installation gallery", type: "array", of: [defineArrayMember({ type: "image", options: { hotspot: true }, fields: [defineField({ name: "alt", title: "Alt text", type: "string" }), defineField({ name: "caption", title: "Caption", type: "string" })] })] }),
     defineField({ name: "summary", title: "Summary", type: "text" }),

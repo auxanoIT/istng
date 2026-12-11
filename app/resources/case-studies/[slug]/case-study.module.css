@@ -35,6 +35,11 @@
 .technicalNote p{margin-top:.4rem}
 .scope{list-style:none;margin-top:1.5rem;display:grid;gap:.75rem}
 .scope li{padding:1rem 1.25rem;border-left:3px solid var(--brand-orange);background:var(--brand-soft-white);font-size:.9rem;line-height:1.8}
+.installationVideo{margin-top:2rem}
+.installationVideo video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#001d2b;border-radius:.6rem}
+.installationVideo figcaption{margin-top:.75rem;color:var(--color-muted);font-size:.8rem;line-height:1.7}
+.portraitVideo{max-width:24rem;margin-inline:auto}
+.portraitVideo video{aspect-ratio:9/16}
 .questions details{border-bottom:1px solid var(--brand-border)}
 .questions summary{cursor:pointer;padding-block:1.25rem;font-weight:600;line-height:1.7}
 .questions summary:focus-visible{outline:2px solid var(--brand-orange-text);outline-offset:4px}

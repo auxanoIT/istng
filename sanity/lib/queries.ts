@@ -96,6 +96,8 @@ export const serviceQuery = groq`
 
 export const caseStudiesQuery = groq`
   *[_type == "caseStudy" && defined(slug.current)] | order(title asc) {
+    imageFit,
+    "video": video{src, title, aspectRatio, "poster": poster{"src": asset->url, alt}},
     category, projectPeriod, clientDisplayName, imageCaption,
     solutionNarrative, specifications, evidenceNote, faqs, relatedServiceLinks,
     "gallery": gallery[]{"src": asset->url, alt, caption},
@@ -134,6 +136,8 @@ export const caseStudySlugsQuery = groq`
 
 export const caseStudyQuery = groq`
   *[_type == "caseStudy" && slug.current == $slug][0]{
+    imageFit,
+    "video": video{src, title, aspectRatio, "poster": poster{"src": asset->url, alt}},
     category, projectPeriod, clientDisplayName, imageCaption,
     solutionNarrative, specifications, evidenceNote, faqs, relatedServiceLinks,
     "gallery": gallery[]{"src": asset->url, alt, caption},

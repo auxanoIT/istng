@@ -1,4 +1,6 @@
 import records from "./integrated-case-studies.json";
+import austinRecords from "./austin-case-studies.json";
+import { austinCaseStudyMedia } from "./austin-case-study-media";
 import type { CaseStudy, ServiceNavMedia } from "@/lib/types";
 
 const portfolioImage = (file: string, alt: string): ServiceNavMedia => ({
@@ -44,9 +46,10 @@ const leadIllustrations: Record<string, ServiceNavMedia> = {
   "river-valley-estate-residential-solar-installation": portfolioImage("nigerian-home-rooftop-solar-illustration", "Illustration of a Nigerian home with twelve rooftop solar panels"),
 };
 
-export const integratedCaseStudies: CaseStudy[] = records.map(record => {
+export const integratedCaseStudies: CaseStudy[] = [...records, ...austinRecords].map(record => {
   const photos = (photoSelections[record.slug] ?? []).map(index => installationPortfolio[index]);
   const illustration = leadIllustrations[record.slug];
+  const confirmedMedia = austinCaseStudyMedia[record.slug];
   return {
     ...record,
     textOnly: !photos.length,
@@ -54,6 +57,7 @@ export const integratedCaseStudies: CaseStudy[] = records.map(record => {
     imageIsIllustrative: Boolean(illustration),
     imageCaption: illustration ? "AI-generated illustration" : "",
     gallery: (illustration ? photos : photos.slice(1)).map(image => ({ ...image, caption: image.alt })),
+    ...(confirmedMedia ? { ...confirmedMedia, textOnly: false, imageIsIllustrative: false, imageCaption: "" } : {}),
   };
 });
 

@@ -31,7 +31,7 @@ export function CaseStudyCard({
               ? "(min-width: 1280px) 42vw, 100vw"
               : "(min-width: 1280px) 30vw, (min-width: 768px) 50vw, 100vw"
           }
-          className="object-cover transition duration-500 group-hover:scale-105"
+          className={caseStudy.imageFit === "contain" ? "object-contain p-2 transition duration-500 group-hover:scale-[1.02]" : "object-cover transition duration-500 group-hover:scale-105"}
         />
       </div>}
       <div className="flex flex-1 flex-col border-t-4 border-[var(--brand-orange)] p-6 sm:p-8">

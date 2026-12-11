@@ -1,0 +1,109 @@
+[
+  {
+    "slug": "auxano-office-15kwh-lithium-battery-installation",
+    "title": "15 kWh Lithium Battery Installation for the Auxano Office",
+    "client": "Auxano Solutions",
+    "clientDisplayName": "Auxano office",
+    "industry": "Corporate Offices & Enterprises",
+    "category": "Commercial",
+    "summary": "An office energy installation combining a MUST 15 kWh lithium battery with a Felicity MPPT charge controller, bringing battery storage and solar charging equipment together at the Auxano office.",
+    "challenge": "Office backup power needs more than a battery selected in isolation. The storage equipment and charging arrangement must work together within the site's energy system. For the Auxano office, the confirmed installation included a 15 kWh lithium battery and a separate MPPT charge controller.\n\nThe project therefore centred on integrating stored energy with the office charging infrastructure. It is a practical example of battery storage in a working business environment, rather than a package based only on a headline inverter rating.",
+    "solutionNarrative": [
+      "Integrated Solutions Technology installed a MUST lithium battery with a stated nameplate capacity of 15 kWh. The project photograph shows the floor-standing battery positioned below the wall-mounted charging equipment, with the connection route visible between them.",
+      "A Felicity MPPT charge controller formed part of the installation. An MPPT controller manages the solar charging input to the battery system; its role is different from the battery's role of storing energy for later use.",
+      "Keeping these components distinct makes the project easier to understand: 15 kWh describes the battery's rated stored energy. It does not state the inverter output or promise a fixed number of hours of office backup. Those depend on the installed equipment settings and the loads being supported."
+    ],
+    "solution": ["MUST 15 kWh lithium battery installed at the Auxano office.", "Felicity MPPT charge controller included in the energy installation.", "Battery and charging equipment connected within the office system."],
+    "result": "The office received a lithium storage installation with a dedicated MPPT charging component. The confirmed scope demonstrates the company's work integrating energy storage and charging equipment for a business premises.\n\nFor a similar office project, the next step is to assess the equipment that needs power, its operating schedule and the required backup duration. That assessment determines how the inverter, battery and solar input should be specified together.",
+    "metrics": [{"value":"15 kWh","label":"Lithium battery capacity"},{"value":"MUST","label":"Battery manufacturer"},{"value":"MPPT","label":"Felicity charge controller"}],
+    "specifications": [{"site":"Auxano office","inverter":"Rating not supplied","battery":"MUST · 15 kWh lithium","solar":"Felicity MPPT controller; panel rating not supplied"}],
+    "relatedServiceLinks": [{"title":"Solar Battery Storage Solutions","href":"/services/solar-energy/battery-storage"},{"title":"Commercial Solar Installation","href":"/services/solar-energy/commercial-solar"}],
+    "seo": {"metaTitle":"Auxano Office 15 kWh Lithium Battery Installation | Case Study","metaDescription":"See the Auxano office energy installation: a MUST 15 kWh lithium battery and Felicity MPPT charge controller, installed by Integrated Solutions Technology."},
+    "published": true
+  },
+  {
+    "slug": "jinko-solar-panel-expansion-8kw-hybrid-system",
+    "title": "Expanding a Solar Array for an 8 kW Hybrid System",
+    "clientDisplayName": "Solar system expansion project",
+    "industry": "Solar Energy & Battery Storage",
+    "summary": "Six 620 W Jinko panels were added to an existing four-panel installation, bringing the system to ten panels serving an 8 kW hybrid inverter and 15 kWh battery.",
+    "challenge": "An existing solar installation had four panels connected to a system with an 8 kW hybrid inverter and a 15 kWh battery. The requirement was to expand the solar array by adding six panels, strengthening the solar-generation side of the existing equipment arrangement.\n\nThis type of upgrade calls for attention to the relationship between the panels, inverter input and battery charging requirements. Adding panel wattage and increasing battery capacity are different changes; this project expanded the array while retaining the stated inverter and battery configuration.",
+    "solutionNarrative": [
+      "The expansion added six Jinko solar panels, each rated at 620 W. Together, the new panels account for 3.72 kWp of additional PV nameplate capacity, calculated as six multiplied by 620 W.",
+      "The six new panels joined four previously installed panels, taking the documented panel count to ten. The existing four panels' individual wattages were not supplied, so the total array capacity is not presented as 6.2 kWp.",
+      "The array serves an 8,000 W hybrid inverter system with a 15 kWh battery. The rooftop photographs show the physical panel installation and its mounting arrangement. They provide a useful view of an expansion project that builds on equipment already at the site."
+    ],
+    "solution": ["Six additional 620 W Jinko panels · 3.72 kWp added nameplate capacity.", "Existing four-panel installation expanded to ten panels.", "Expansion serving the existing 8 kW hybrid inverter and 15 kWh battery system."],
+    "result": "The completed panel addition increased the array from four panels to ten. It is an example of upgrading the generation side of an existing hybrid solar system without describing the work as a completely new installation.\n\nThe added 3.72 kWp is a panel nameplate rating. Daily production and battery charging time depend on site conditions and operating loads, so no unmeasured generation or savings figure is attached to this project.",
+    "metrics": [{"value":"6","label":"New Jinko panels"},{"value":"3.72 kWp","label":"Added PV nameplate capacity"},{"value":"10","label":"Panels after expansion"}],
+    "specifications": [{"site":"Existing hybrid system","inverter":"8 kW hybrid","battery":"15 kWh","solar":"6 × 620 W Jinko added to 4 existing panels"}],
+    "relatedServiceLinks": [{"title":"Solar Maintenance & System Upgrades","href":"/services/solar-energy/solar-maintenance"},{"title":"Hybrid Solar & Inverter Systems","href":"/services/solar-energy/hybrid-solar-systems"}],
+    "seo": {"metaTitle":"Jinko Solar Panel Expansion for an 8 kW Hybrid System","metaDescription":"Explore a solar upgrade adding six 620 W Jinko panels to an existing four-panel array serving an 8 kW hybrid inverter and 15 kWh battery."},
+    "published": true
+  },
+  {
+    "slug": "6kw-hybrid-solar-48v-tubular-battery-installation",
+    "title": "6 kW Hybrid Solar Installation with a 48 V Tubular Battery Bank",
+    "clientDisplayName": "Hybrid solar installation",
+    "industry": "Solar Energy & Battery Storage",
+    "summary": "A 6 kW hybrid inverter, six 620 W Jinko panels and a 48 V tubular battery bank were brought together in one solar and backup-power installation.",
+    "challenge": "This project required solar generation, inverter conversion and battery storage to work as one system. The supplied installation details specify a 6,000 W hybrid inverter, a 48 V tubular battery arrangement and six rooftop solar panels.\n\nThe requirement was to connect these three parts of the energy system while maintaining a clear distinction between power capacity and stored energy. The inverter's 6 kW rating describes its stated output capacity; the battery bank's 48 V describes its nominal voltage, rather than the amount of energy stored.",
+    "solutionNarrative": [
+      "The rooftop array comprises six 620 W Jinko solar panels. Their combined nameplate rating is 3.72 kWp. The project photographs show the panels installed on the roof and the wall-mounted hybrid inverter at the property.",
+      "A 6 kW hybrid inverter forms the conversion component of the installation. The matching battery photograph shows four tubular battery units arranged on a rack, with the installer identifying the bank as a 48 V system.",
+      "The battery amp-hour rating was not provided. A stored-energy total in kWh therefore cannot be established from the 48 V specification alone. The case study preserves the confirmed voltage and battery type without substituting an estimated energy capacity."
+    ],
+    "solution": ["6 kW hybrid inverter installation.", "6 × 620 W Jinko solar panels · 3.72 kWp nameplate capacity.", "48 V tubular battery bank with a rack-mounted arrangement."],
+    "result": "The delivered installation combines a rooftop PV array, hybrid inverter and tubular battery bank. The original photographs document each of the three main equipment groups and show how the system was arranged at the site.\n\nIt provides an example of a solar system built around tubular battery storage. A comparable project should be specified from the intended loads, charging requirements and backup target, rather than by matching the inverter rating alone.",
+    "metrics": [{"value":"6 kW","label":"Hybrid inverter"},{"value":"3.72 kWp","label":"PV nameplate capacity"},{"value":"48 V","label":"Tubular battery bank"}],
+    "specifications": [{"site":"Hybrid solar installation","inverter":"6 kW hybrid","battery":"48 V tubular bank; Ah rating not supplied","solar":"6 × 620 W Jinko · 3.72 kWp"}],
+    "relatedServiceLinks": [{"title":"Hybrid Solar & Inverter Systems","href":"/services/solar-energy/hybrid-solar-systems"},{"title":"Solar Battery Storage Solutions","href":"/services/solar-energy/battery-storage"},{"title":"Solar Maintenance & System Upgrades","href":"/services/solar-energy/solar-maintenance"}],
+    "seo": {"metaTitle":"6 kW Hybrid Solar & 48 V Tubular Battery Installation","metaDescription":"See a 6 kW hybrid solar installation with six 620 W Jinko panels, a 3.72 kWp array and a 48 V tubular battery bank by Integrated Solutions Technology."},
+    "published": true
+  },
+  {
+    "slug": "sunshine-estate-itel-must-lithium-inverter-installations",
+    "title": "Two Lithium Battery and Inverter Installations at Sunshine Estate",
+    "client": "Private homeowners",
+    "clientDisplayName": "Sunshine Estate residences",
+    "anonymous": true,
+    "industry": "Residential Homes & Gated Communities",
+    "category": "Residential",
+    "location": "Sunshine Estate",
+    "summary": "Two separately specified residential installations: an itel 8.5 kVA inverter with a MUST 15 kWh battery, and a MUST 6 kVA inverter with a MUST 5 kWh battery.",
+    "challenge": "Different homes within the same estate can need different combinations of inverter output and battery storage. These two Sunshine Estate installations used separate equipment specifications.\n\nThe requirement was to bring inverter conversion and lithium storage together at each residence. Treating the installations individually keeps their capacities clear and avoids presenting one homeowner's equipment as the specification for another home.",
+    "solutionNarrative": [
+      "The first installation paired an itel inverter rated at 8.5 kVA with a MUST 15 kWh lithium battery. Its photograph shows the wall-mounted inverter above a tall battery unit against a blue interior wall.",
+      "The second installation used a MUST 6 kVA transformerless inverter and a MUST 5 kWh lithium battery. The matching photograph and installation video show these units together, with the battery on the left and the inverter on the right.",
+      "These are distinct configurations. The inverter figures describe rated apparent power, while the battery figures describe nameplate energy storage. Neither battery capacity translates into a fixed runtime without knowing the loads, usable capacity and operating settings."
+    ],
+    "solution": ["Residence one: itel 8.5 kVA inverter and MUST 15 kWh lithium battery.", "Residence two: MUST 6 kVA transformerless inverter and MUST 5 kWh lithium battery.", "Original photographs matched to each installation, with a video of the MUST system."],
+    "result": "Two residences received separately specified inverter and lithium battery installations. The project demonstrates different storage and inverter combinations within one estate, supported by photographs of the actual equipment.\n\nThe installer did not supply panel specifications or completion dates for these two installations. They are kept separate from the older Sunshine Estate solar records, whose equipment combinations differ.",
+    "metrics": [{"value":"2","label":"Residential installations"},{"value":"15 kWh","label":"Battery with the itel inverter"},{"value":"5 kWh","label":"Battery with the MUST inverter"}],
+    "specifications": [{"site":"itel installation","inverter":"itel · 8.5 kVA","battery":"MUST · 15 kWh lithium","solar":"Panel specification not supplied"},{"site":"MUST installation","inverter":"MUST · 6 kVA transformerless","battery":"MUST · 5 kWh lithium","solar":"Panel specification not supplied"}],
+    "relatedServiceLinks": [{"title":"Residential Solar Installation","href":"/services/solar-energy/residential-solar"},{"title":"Solar Battery Storage Solutions","href":"/services/solar-energy/battery-storage"},{"title":"Hybrid Solar & Inverter Systems","href":"/services/solar-energy/hybrid-solar-systems"}],
+    "seo": {"metaTitle":"Sunshine Estate itel & MUST Inverter Installations","metaDescription":"Explore Sunshine Estate home inverter installations: itel 8.5 kVA with 15 kWh MUST storage and a MUST 6 kVA system with a 5 kWh lithium battery."},
+    "published": true
+  },
+  {
+    "slug": "eastman-inverter-backup-seminar-equipment",
+    "title": "Inverter Backup for Seminar and Presentation Equipment",
+    "clientDisplayName": "Seminar equipment backup project",
+    "industry": "Education & Training",
+    "category": "Institutional",
+    "summary": "A 2,200 W, 24 V Eastman inverter and two dry-cell batteries were installed to support a 55-inch Hisense television, a projector and a desktop computer used for seminars.",
+    "challenge": "Seminar delivery brings several electrical devices together. A display, projector and desktop computer each have a role in presenting information, so the backup arrangement needs to consider the intended equipment as a group.\n\nFor this installation, the stated requirement was to power a 55-inch Hisense television, a projector and a desktop computer. The scope was specific to presentation equipment; it was not described as backup for the whole building.",
+    "solutionNarrative": [
+      "Integrated Solutions Technology installed an Eastman inverter rated at 2,200 W with a 24 V system specification. Two dry-cell batteries provided the storage component of the arrangement.",
+      "The original project photograph shows the blue wall-mounted Eastman inverter above the battery rack. The supplied short video provides another view of the same equipment, helping confirm that the image and specification refer to the same installation.",
+      "The intended equipment list included the Hisense television, projector and desktop computer. Battery amp-hour ratings and measured load readings were not supplied, so the installation is described by its confirmed equipment and intended use rather than an estimated backup duration."
+    ],
+    "solution": ["Eastman inverter · 2,200 W · 24 V.", "Two dry-cell batteries installed with the inverter.", "Backup arrangement intended for a 55-inch television, projector and desktop computer used for seminars."],
+    "result": "The project delivered an inverter-and-battery arrangement for a defined set of seminar equipment. Its value as a case study is the clear connection between the intended activity and the equipment selected to support it.\n\nFor a similar training or meeting space, the equipment wattages, simultaneous operating requirements and desired backup duration should guide the system specification. The installed inverter rating alone does not establish how long all devices can run.",
+    "metrics": [{"value":"2.2 kW","label":"Eastman inverter rating"},{"value":"24 V","label":"System specification"},{"value":"2","label":"Dry-cell batteries"}],
+    "specifications": [{"site":"Seminar presentation equipment","inverter":"Eastman · 2,200 W · 24 V","battery":"2 dry-cell batteries; Ah rating not supplied","solar":"PV panels not specified"}],
+    "relatedServiceLinks": [{"title":"Hybrid Solar & Inverter Systems","href":"/services/solar-energy/hybrid-solar-systems"},{"title":"Solar Battery Storage Solutions","href":"/services/solar-energy/battery-storage"}],
+    "seo": {"metaTitle":"Eastman Inverter Backup for Seminar Equipment | Case Study","metaDescription":"Explore a 2.2 kW Eastman inverter and two-battery backup installation for a seminar television, projector and desktop computer."},
+    "published": true
+  }
+]
