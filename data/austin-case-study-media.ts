@@ -3,6 +3,7 @@ import type { CaseStudy, ServiceNavMedia } from "@/lib/types";
 const image = (name: string, alt: string): ServiceNavMedia => ({ src: `/image/case-studies/integrated/austin/${name}.webp`, alt });
 const magodo = image("magodo-must-12kva", "MUST inverter and lithium battery at the Magodo Phase 1 residence");
 const sunshine = image("sunshine-must-6kva", "MUST 6 kVA inverter beside the 5 kWh lithium battery at Sunshine Estate");
+const seminar = image("seminar-backup", "Blue Eastman inverter above the two dry-cell batteries for seminar equipment");
 
 export const austinCaseStudyMedia: Record<string, Partial<CaseStudy>> = {
   "auxano-office-15kwh-lithium-battery-installation": {
@@ -17,7 +18,12 @@ export const austinCaseStudyMedia: Record<string, Partial<CaseStudy>> = {
     gallery: [image("six-kw-jinko-panels", "Six 620 W Jinko panels on the roof"), image("six-kw-tubular-batteries", "Four tubular batteries arranged on a rack in the 48 V installation")],
   },
   "eastman-inverter-backup-seminar-equipment": {
-    image: image("seminar-backup", "Blue Eastman inverter above the two dry-cell batteries for seminar equipment"), imageFit: "contain",
+    image: seminar, imageFit: "contain",
+    video: {
+      src: "https://res.cloudinary.com/dnqn2cs4e/video/upload/f_mp4,q_auto:good,vc_h264/seminar-backup-original_mvrzbq.mp4",
+      title: "Eastman inverter and two-battery installation for seminar equipment",
+      poster: seminar, aspectRatio: "9/16",
+    },
   },
   "sunshine-estate-itel-must-lithium-inverter-installations": {
     image: sunshine,

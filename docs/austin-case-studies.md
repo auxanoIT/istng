@@ -19,13 +19,17 @@ The two new Sunshine systems differ from the configurations in the earlier insta
 - Magodo Phase 1, Isheri: photograph and 50-second video of the MUST 12 kVA inverter and MUST 15 kWh battery. Replace the prior relatable lead photo; preserve the existing case-study copy and recorded PV specification.
 - PiggyVest / PiggyTech, Victoria Island: photograph of the MUST 12 kVA power-room inverter and two MUST 15 kWh batteries. Replace the prior illustrative lead. The image does not show the separate 10 kVA server-room installation.
 - Sunshine video: the 23-second clip matches the MUST 6 kVA / 5 kWh installation, rather than the blue-wall itel system.
-- The approximately one-second seminar video adds little beyond the photograph. Retain the source locally and use the photograph on the page.
+- The approximately one-second seminar video is included on the Eastman case study alongside its photographic preview, following the owner's request to include the final clip.
 
 ## Media and publishing
 
 Eleven original photographs were converted to WebP without enlarging or regenerating the installed equipment. Preserve the visible equipment and site conditions. Portrait images use `imageFit: contain` so the full inverter and battery remain visible. Supporting originals are stored in the Sanity gallery field for editorial use; the previously removed public photo-gallery section remains absent.
 
-The two installation videos are stored in the existing authorised Cloudinary environment. Delivery requests H.264 MP4 with automatic quality. Native controls, an image poster and `preload="none"` avoid downloading videos during initial page load; neither video autoplays. No extra video player library is loaded.
+The three installation videos are stored in the existing authorised Cloudinary environment. Delivery requests H.264 MP4 with automatic quality. Native controls, an image poster and `preload="none"` avoid downloading videos during initial page load; videos do not autoplay. No extra video player library is loaded.
+
+The owner's follow-up confirmed that the photographed PiggyVest power-room inverter is transformer-based, while the Magodo Phase 1 Isheri inverter is transformerless. These distinctions and MUST battery branding are stated explicitly in the case-study text and specifications.
+
+`scripts/sync-austin-confirmed-details.ts` applies that narrowly scoped follow-up: confirmed equipment descriptions on PiggyTech and Magodo, plus the final Eastman video. It defaults to a dry run and checks revisions and editorial drafts before updates.
 
 `scripts/publish-austin-case-studies.ts` defaults to a dry run. Append `--apply` through Sanity CLI to create the five missing records and update only the confirmed media on Magodo and PiggyTech. It refuses a different dataset, preserves existing new-page editorial content, checks revisions on existing records, and stops when a matching editorial draft exists. The embedded Studio exposes image framing, video URL, poster and orientation.
 
