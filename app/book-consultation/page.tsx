@@ -50,7 +50,10 @@ export default async function BookConsultationPage({ searchParams }: { searchPar
   const priorityIds = Array.isArray(query.priority) ? query.priority : [query.priority];
   const priorities = solarEnquiry ? solarPriorities : overview?.priorities ?? [];
   const selectedPriorities = priorities.filter(({ id }) => priorityIds.includes(id));
-  const initialProjectBrief = selectedPriorities.length
+  const financingInterest = query.payment === "instalments";
+  const initialProjectBrief = financingInterest
+    ? "Payment preference: Interested in instalment financing.\nPlease explain the available financing options and eligibility requirements.\n\nProject location:\nAppliances or equipment to power:\nPreferred timeline:\n"
+    : selectedPriorities.length
     ? `${solarEnquiry ? "Solar priorities" : "Project priorities"}:\n${selectedPriorities.map(({ label }) => `- ${label}`).join("\n")}\n\nProject details:\n`
     : undefined;
   const initialService = service?.hero.title ?? solarSubservice?.title ?? infrastructureSubservice?.title ?? (environment ? `Energy Solutions for ${environment.label}` : solarEnquiry ? solarConsultationService : overview?.pillar.label);

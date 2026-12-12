@@ -7,6 +7,7 @@ import { CookieConsentManager } from "@/components/layout/cookie-consent-manager
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteShell } from "@/components/layout/site-shell";
+import { SolarFinancingPopup } from "@/components/layout/solar-financing-popup";
 import { JsonLd } from "@/components/ui/json-ld";
 import {
   getFooterColumns,
@@ -246,6 +247,7 @@ export default async function RootLayout({
         </div>
         <JsonLd data={buildSiteJsonLd(siteSettings)} />
         <CookieConsentManager />
+        <SolarFinancingPopup />
         </SiteShell>
       </body>
     </html>
