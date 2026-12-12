@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import type { FooterColumn, SiteSettings } from "@/lib/types";
 import { CookiePreferences } from "./cookie-preferences";
+import { SiteFooterVariant } from "./site-footer-variant";
 
 type SiteFooterProps = {
   columns: FooterColumn[];
@@ -24,6 +25,7 @@ export function SiteFooter({ columns, settings }: SiteFooterProps) {
     .filter((column) => column.links.length > 0);
 
   return (
+    <SiteFooterVariant email={settings.email} phone={settings.phone}>
     <footer className="border-t border-white/6 bg-[var(--color-ink)] text-white">
       <Container className="grid gap-12 py-16">
         <div className="space-y-6">
@@ -87,5 +89,6 @@ export function SiteFooter({ columns, settings }: SiteFooterProps) {
         </div>
       </Container>
     </footer>
+    </SiteFooterVariant>
   );
 }

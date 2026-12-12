@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, useTransition } from "react";
 import { CalendarDays } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 import { TurnstileField } from "@/components/forms/turnstile-field";
 import {
@@ -31,6 +32,7 @@ type LeadFormProps = {
   initialProjectBrief?: string;
   initialPaymentPreference?: PaymentPreference;
   showPaymentPreference?: boolean;
+  redirectOnSuccess?: boolean;
   serviceOptions?: string[];
   messagePlaceholder?: string;
 };
@@ -63,9 +65,11 @@ export function LeadForm({
   initialProjectBrief,
   initialPaymentPreference,
   showPaymentPreference = false,
+  redirectOnSuccess = false,
   serviceOptions,
   messagePlaceholder = "Example: Rack-and-stack deployment for new equipment, fibre and copper cabling remediation, Smart Hands support for a remote team, server installation, access control upgrade, or an infrastructure assessment.",
 }: LeadFormProps) {
+  const router = useRouter();
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const formRef = useRef<HTMLFormElement>(null);
   const submissionInFlight = useRef(false);
@@ -160,6 +164,12 @@ export function LeadForm({
 
     setStatus("success");
     trackLead(formName);
+    if (redirectOnSuccess) {
+      formRef.current?.reset();
+      setPaymentPreference("");
+      router.replace(parsed.data.paymentPreference === "instalments" ? "/thank-you?payment=instalments" : "/thank-you");
+      return;
+    }
     setMessage(
       context === "consultation"
         ? "Consultation request received. The team can now coordinate the next discussion."
@@ -211,7 +221,7 @@ export function LeadForm({
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
-          if (isPending || submissionInFlight.current) return;
+          if (isPending || submissionInFlight.current || (redirectOnSuccess && status === "success")) return;
           const data = new FormData(event.currentTarget);
           submissionInFlight.current = true;
           startTransition(async () => {
@@ -395,7 +405,7 @@ export function LeadForm({
         <div className="md:col-span-2 flex flex-wrap items-center gap-3">
           <button
             type="submit"
-            disabled={isPending}
+            disabled={isPending || (redirectOnSuccess && status === "success")}
             className={cn(
               "inline-flex h-12 items-center justify-center rounded-full bg-[linear-gradient(135deg,var(--color-electric),var(--color-cyan))] px-6 text-sm font-semibold text-white shadow-[0_18px_50px_color-mix(in_srgb,var(--brand-navy)_25%,transparent)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70",
               fullWidthSubmit && "w-full",
