@@ -9,7 +9,7 @@ import styles from "./financing.module.css";
 
 const path = "/solar-financing";
 const enquiry = "/book-consultation?service=Solar%20Energy%20%26%20Power%20Solutions&payment=instalments#project-enquiry";
-const description = "Explore solar instalment financing in Nigeria for your home or business. Understand contributions, required documents and the steps from quotation to installation.";
+const description = "Explore solar financing in Nigeria for homes and businesses. See contribution requirements, documents and the steps from quotation to installation.";
 export const metadata = buildMetadata({ title: "Solar Financing in Nigeria | Go Solar, Spread the Cost", description, path, imagePath: "/image/financing/smiling-homeowner.webp", imageAlt: "Nigerian homeowner enjoying her solar-powered home" });
 
 const steps = [
