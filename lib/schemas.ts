@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { isValidEmail, normalizeEmail } from "@/lib/email-validation";
+import { isSolarService } from "@/lib/payment-preference";
 
 const emailSchema = z
   .string()
@@ -24,11 +25,16 @@ export const leadSchema = z.object({
   email: emailSchema,
   phone: z.string().trim().regex(/^[+\d\s().-]+$/, "Please enter a phone number using digits and optional +, spaces, brackets or hyphens.").refine(value => { const digits = value.replace(/\D/g, ""); return digits.length >= 6 && digits.length <= 15; }, "Please enter a phone number with 6 to 15 digits."),
   serviceInterest: z.string().trim().min(2, "Please select the service you need.").refine(value => value !== "Select the service you need", "Please select the service you need."),
+  paymentPreference: z.enum(["full_payment", "instalments", "advice"]).optional(),
   message: z.string().trim().min(10, "Please describe your project in at least 10 characters."),
   marketingConsent: marketingConsentSchema,
   context: z.enum(["contact", "consultation", "hero"]),
   turnstileToken: z.string().optional(),
   hubspotTrackingCookie: z.string().optional(),
+}).superRefine((details, context) => {
+  if (details.context === "consultation" && isSolarService(details.serviceInterest) && !details.paymentPreference) {
+    context.addIssue({ code: "custom", path: ["paymentPreference"], message: "Please select a payment preference, or choose advice if you are unsure." });
+  }
 });
 
 export const estimateSchema = z.object({

@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { siteIdentity } from "../data/site-identity";
+import { paymentEnquiryLabel, paymentPreferences, type PaymentPreference } from "./payment-preference";
 
 export type EnquiryEmailDetails = {
   name: string;
@@ -9,6 +10,7 @@ export type EnquiryEmailDetails = {
   serviceInterest: string;
   message: string;
   context: "hero" | "contact" | "consultation";
+  paymentPreference?: PaymentPreference;
 };
 
 // This mailbox forwards internally; sending to its aliases as well duplicates alerts.
@@ -18,6 +20,8 @@ const escapeHtml = (value: string) => value.replace(/[&<>"']/g, character =>
 
 export function buildEnquiryEmails(details: EnquiryEmailDetails) {
   const kind = details.context === "hero" ? "Solar energy enquiry" : "Booking & discussion enquiry";
+  const paymentLabel = details.paymentPreference ? paymentPreferences[details.paymentPreference] : undefined;
+  const enquiryLabel = paymentEnquiryLabel(details.paymentPreference);
   const footer = `Integrated Solutions Technology\n${siteIdentity.address}\n${siteIdentity.email} | ${siteIdentity.phone}\nhttps://istng.com`;
   const acknowledgement = [
     `Hello ${details.name},`, "",
@@ -25,7 +29,9 @@ export function buildEnquiryEmails(details: EnquiryEmailDetails) {
     details.context === "hero"
       ? "Our team will review your energy needs and contact you to discuss a suitable next step."
       : "Our team will review your requirements and contact you to discuss the next steps. If you requested a consultation, we will agree a date and time with you before confirming an appointment.",
-    "", `Your area of interest: ${details.serviceInterest}`, "",
+    "", `Your area of interest: ${details.serviceInterest}`,
+    ...(paymentLabel ? [`Payment preference: ${paymentLabel}`] : []),
+    ...(details.paymentPreference === "instalments" ? ["Financing is subject to eligibility, credit approval and lender terms. Our team will explain the next steps."] : []), "",
     "If you need to add anything, reply to this email or call 08050274481.", "",
     "Kind regards,", "The Integrated Solutions Technology Team", "", footer,
   ].join("\n");
@@ -33,9 +39,10 @@ export function buildEnquiryEmails(details: EnquiryEmailDetails) {
     notification: {
       to: recipients,
       replyTo: details.email,
-      subject: `New ${kind.toLowerCase()} — Integrated Solutions`,
+      subject: enquiryLabel ? `Solar enquiry — ${enquiryLabel} — Integrated Solutions` : `New ${kind.toLowerCase()} — Integrated Solutions`,
       text: [`${kind} received via istng.com`, "", `Name: ${details.name}`, `Company: ${details.company}`,
         `Email: ${details.email}`, `Phone: ${details.phone}`, `Service: ${details.serviceInterest}`,
+        ...(paymentLabel ? [`Payment preference: ${paymentLabel}`] : []),
         `Source: ${details.context}`, "", "Project details:", details.message].join("\n"),
     },
     acknowledgement: {

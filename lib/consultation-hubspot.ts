@@ -1,4 +1,6 @@
 // Public identifiers for the new, dedicated Integrated Solutions HubSpot account.
+import { paymentPreferences, type PaymentPreference } from "./payment-preference";
+
 export const integratedHubSpotPortalId = "149809153";
 
 export function consultationHubSpotDestination() {
@@ -23,6 +25,7 @@ export function consultationHubSpotSubscriptionTypeId(): number | undefined {
 export function enquiryHubSpotFields(details: {
   name: string; company: string; email: string; phone: string;
   serviceInterest: string; message: string; context: string;
+  paymentPreference?: PaymentPreference;
 }) {
   const [firstName, ...rest] = details.name.trim().split(/\s+/);
   return [
@@ -33,6 +36,7 @@ export function enquiryHubSpotFields(details: {
     { name: "message", value: [
       `Full name: ${details.name}`, `Company: ${details.company}`,
       `Service interest: ${details.serviceInterest}`, `Website source: ${details.context}`,
+      ...(details.paymentPreference ? [`Payment preference: ${paymentPreferences[details.paymentPreference]}`] : []),
       "", details.message,
     ].join("\n") },
   ];

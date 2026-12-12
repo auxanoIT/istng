@@ -51,9 +51,7 @@ export default async function BookConsultationPage({ searchParams }: { searchPar
   const priorities = solarEnquiry ? solarPriorities : overview?.priorities ?? [];
   const selectedPriorities = priorities.filter(({ id }) => priorityIds.includes(id));
   const financingInterest = query.payment === "instalments";
-  const initialProjectBrief = financingInterest
-    ? "Payment preference: Interested in instalment financing.\nPlease explain the available financing options and eligibility requirements.\n\nProject location:\nAppliances or equipment to power:\nPreferred timeline:\n"
-    : selectedPriorities.length
+  const initialProjectBrief = selectedPriorities.length
     ? `${solarEnquiry ? "Solar priorities" : "Project priorities"}:\n${selectedPriorities.map(({ label }) => `- ${label}`).join("\n")}\n\nProject details:\n`
     : undefined;
   const initialService = service?.hero.title ?? solarSubservice?.title ?? infrastructureSubservice?.title ?? (environment ? `Energy Solutions for ${environment.label}` : solarEnquiry ? solarConsultationService : overview?.pillar.label);
@@ -96,11 +94,12 @@ export default async function BookConsultationPage({ searchParams }: { searchPar
         </div>
         <div id="project-enquiry" className={styles.formArea}>
           <ConsultationForm
-            key={String(initialService)+':'+String(section?.navLabel)+':'+String(initialProjectBrief)}
+            key={String(initialService)+':'+String(section?.navLabel)+':'+String(initialProjectBrief)+':'+String(financingInterest)}
             attributeContactRedirect
             initialService={initialService}
             initialSection={section?.navLabel}
             initialProjectBrief={initialProjectBrief}
+            initialPaymentPreference={financingInterest ? "instalments" : undefined}
             title="Request a consultation"
             description="Share a few details so we can help you plan the next step."
           />

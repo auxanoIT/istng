@@ -13,6 +13,7 @@ import { leadSchema } from "@/lib/schemas";
 import { formErrors } from "@/lib/form-errors";
 import { trackLead } from "@/lib/lead-analytics";
 import { consultationFormName } from "@/lib/lead-attribution";
+import { isSolarService, paymentPreferences, type PaymentPreference } from "@/lib/payment-preference";
 
 type LeadFormProps = {
   context: "contact" | "consultation";
@@ -28,6 +29,8 @@ type LeadFormProps = {
   initialService?: string;
   initialSection?: string;
   initialProjectBrief?: string;
+  initialPaymentPreference?: PaymentPreference;
+  showPaymentPreference?: boolean;
   serviceOptions?: string[];
   messagePlaceholder?: string;
 };
@@ -58,6 +61,8 @@ export function LeadForm({
   initialService,
   initialSection,
   initialProjectBrief,
+  initialPaymentPreference,
+  showPaymentPreference = false,
   serviceOptions,
   messagePlaceholder = "Example: Rack-and-stack deployment for new equipment, fibre and copper cabling remediation, Smart Hands support for a remote team, server installation, access control upgrade, or an infrastructure assessment.",
 }: LeadFormProps) {
@@ -65,6 +70,9 @@ export function LeadForm({
   const formRef = useRef<HTMLFormElement>(null);
   const submissionInFlight = useRef(false);
   const errorId = useId();
+  const [selectedService, setSelectedService] = useState(initialService ?? serviceOptions?.[0] ?? "Select the service you need");
+  const [paymentPreference, setPaymentPreference] = useState<PaymentPreference | "">(initialPaymentPreference ?? "");
+  const showPayment = showPaymentPreference && isSolarService(selectedService);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const fieldProps = (name: string) => ({
     "aria-invalid": Boolean(fieldErrors[name]),
@@ -96,6 +104,7 @@ export function LeadForm({
       email,
       phone: formData.get("phone"),
       serviceInterest: formData.get("serviceInterest"),
+      paymentPreference: showPayment ? formData.get("paymentPreference") || undefined : undefined,
       message: formData.get("message"),
       marketingConsent,
       context,
@@ -290,11 +299,8 @@ export function LeadForm({
           <select
             name="serviceInterest"
             {...fieldProps("serviceInterest")}
-            defaultValue={
-              initialService ??
-              serviceOptions?.[0] ??
-              "Select the service you need"
-            }
+            value={selectedService}
+            onChange={event => setSelectedService(event.target.value)}
             className="h-12 rounded-2xl border border-[color:color-mix(in_srgb,var(--brand-navy)_10%,transparent)] bg-[var(--color-cloud)] px-4 outline-none transition focus:border-[var(--color-electric)]"
           >
             {(serviceOptions ?? serviceInterests).map((item) => (
@@ -305,6 +311,21 @@ export function LeadForm({
           </select>
           {fieldError("serviceInterest")}
         </label>
+        {showPayment ? <div className="grid gap-2 md:col-span-2">
+          <label className="grid gap-2 text-sm font-medium text-[var(--color-ink)]">
+            How would you like to pay?
+            <select name="paymentPreference" required value={paymentPreference}
+              onChange={event => setPaymentPreference(event.target.value as PaymentPreference | "")}
+              aria-invalid={Boolean(fieldErrors.paymentPreference)}
+              aria-describedby={fieldErrors.paymentPreference ? `${errorId}-paymentPreference` : paymentPreference === "instalments" ? `${errorId}-financing-note` : undefined}
+              className="h-12 rounded-2xl border border-[var(--brand-border)] bg-[var(--color-cloud)] px-4 outline-none transition focus:border-[var(--color-electric)]">
+              <option value="">Select a payment preference</option>
+              {Object.entries(paymentPreferences).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select>
+            {fieldError("paymentPreference")}
+          </label>
+          {paymentPreference === "instalments" ? <p id={`${errorId}-financing-note`} className="text-xs leading-6 text-[var(--color-muted)]">Spread the cost through our financing partner. Availability is subject to eligibility, credit approval and lender terms.</p> : null}
+        </div> : null}
         <label className="grid gap-2 text-sm font-medium text-[var(--color-ink)] md:col-span-2">
           Project brief
           <textarea

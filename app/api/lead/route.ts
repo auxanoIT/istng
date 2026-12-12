@@ -10,6 +10,7 @@ import { leadSchema } from "@/lib/schemas";
 import { formErrors } from "@/lib/form-errors";
 import { consultationHubSpotDestination, heroHubSpotDestination, enquiryHubSpotFields } from "@/lib/consultation-hubspot";
 import { sendEnquiryEmails } from "@/lib/enquiry-email";
+import { isSolarService } from "@/lib/payment-preference";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -25,6 +26,10 @@ export async function POST(request: Request) {
     );
   }
 
+  // A visitor may change services after selecting a solar payment preference.
+  // Never label a non-solar enquiry as a financing request.
+  const details = { ...parsed.data, paymentPreference: parsed.data.context === "consultation" && isSolarService(parsed.data.serviceInterest) ? parsed.data.paymentPreference : undefined };
+
   const isHuman = await verifyTurnstile(parsed.data.turnstileToken);
 
   if (!isHuman) {
@@ -33,7 +38,7 @@ export async function POST(request: Request) {
 
   const hubSpotSuccess = await submitToHubSpot({
     ...(parsed.data.context === "hero" ? heroHubSpotDestination() : consultationHubSpotDestination()),
-    fields: enquiryHubSpotFields(parsed.data),
+    fields: enquiryHubSpotFields(details),
     pageUri: new URL(parsed.data.context === "hero" ? "/" : "/book-consultation", request.url).href,
     pageName: parsed.data.context === "hero" ? "Homepage Energy Enquiry" : "Book Consultation",
     hutk: parsed.data.hubspotTrackingCookie,
@@ -41,7 +46,7 @@ export async function POST(request: Request) {
     legalConsentOptions: buildHubSpotConsentOptions(),
   });
 
-  const delivery = await sendEnquiryEmails(parsed.data, hubSpotSuccess);
+  const delivery = await sendEnquiryEmails(details, hubSpotSuccess);
   if (!hubSpotSuccess && !delivery.storedByEmail) {
     return NextResponse.json({error:"Your enquiry could not be delivered. Please try again or contact us directly."},{status:503});
   }
