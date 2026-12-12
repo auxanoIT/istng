@@ -28,7 +28,7 @@ export async function POST(request: Request) {
 
   // A visitor may change services after selecting a solar payment preference.
   // Never label a non-solar enquiry as a financing request.
-  const details = { ...parsed.data, paymentPreference: parsed.data.context === "consultation" && isSolarService(parsed.data.serviceInterest) ? parsed.data.paymentPreference : undefined };
+  const details = { ...parsed.data, paymentPreference: (parsed.data.context === "consultation" || parsed.data.context === "hero") && isSolarService(parsed.data.serviceInterest) ? parsed.data.paymentPreference : undefined };
 
   const isHuman = await verifyTurnstile(parsed.data.turnstileToken);
 

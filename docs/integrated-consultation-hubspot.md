@@ -19,6 +19,12 @@ Standard contact fields are first name, last name, email, phone and message. Com
 
 ## Zoho delivery
 
+### Solar payment preferences (12 December 2026)
+
+Solar booking forms and step 1 of the homepage energy enquiry require a payment preference: Full payment, Instalment financing, or Not sure yet — advise me. The financing popup preselects instalments in booking. The preference is included as a labelled line in the HubSpot message and internal/customer emails; internal email subjects distinguish financing, full payment and advice requests. It is not yet a separate HubSpot contact property. Hero enquiries retain their dedicated form destination. Non-solar enquiries omit the solar payment preference. Financing copy explains eligibility, credit approval and lender terms; submitting an enquiry is not a credit application or approval.
+
+Dashboard access recovery is unresolved. A setup email to support@istng.com identifies a different account (149805332), and this login currently lists no portals. Do not replace the website's versioned destination (149809153) based on that older email. Reconfirm account membership and live delivery before adding CRM properties or changing destinations.
+
 The owner approved Zoho for website emails. The current signed-in mailbox is elijaho@auxanosolutions.net, which receives mail forwarded from ask@istng.com. Receiving forwarded mail does not itself authorise that mailbox to send as ask@istng.com.
 
 Notification recipients, updated at the owner's request:

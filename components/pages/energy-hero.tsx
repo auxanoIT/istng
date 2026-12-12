@@ -10,6 +10,7 @@ import { leadSchema } from "@/lib/schemas";
 import { formErrors } from "@/lib/form-errors";
 import { getBrowserCookie } from "@/lib/utils";
 import { trackLead } from "@/lib/lead-analytics";
+import { paymentPreferences, type PaymentPreference } from "@/lib/payment-preference";
 import styles from "./energy-hero.module.css";
 
 const choices = [
@@ -23,6 +24,7 @@ export function EnergyHero() {
   const [step, setStep] = useState(1);
   const [goal, setGoal] = useState("");
   const [answers, setAnswers] = useState<FormData>();
+  const [paymentPreference, setPaymentPreference] = useState<PaymentPreference | "">("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -34,11 +36,13 @@ export function EnergyHero() {
     if (inFlight.current) return;
     const contact = new FormData(form);
     const summary = Array.from(answers?.entries() ?? [])
+      .filter(([name]) => name !== "paymentPreference")
       .map(([name, value]) => `${name}: ${value}`).join("\n");
     const parsed = leadSchema.safeParse({
       name: contact.get("Name"), company: contact.get("Company"), email: contact.get("Email"),
       phone: contact.get("Phone"), marketingConsent: contact.get("consent") === "on",
       serviceInterest: "Solar Energy & Power Solutions", message: summary, context: "hero",
+      paymentPreference: paymentPreference || undefined,
       turnstileToken, hubspotTrackingCookie: getBrowserCookie("hubspotutk"),
     });
     setFieldErrors({});
@@ -98,6 +102,7 @@ export function EnergyHero() {
               setStep(1);
               setGoal(value);
               setAnswers(undefined);
+              setPaymentPreference("");
               setStatus("idle");
               setFeedback("");
               setFieldErrors({});
@@ -130,6 +135,14 @@ export function EnergyHero() {
               <RadioGroup name="Support" title="How can we help?" options={["I have a solution in mind", "Help me choose a solution"]} selected={answers?.get("Support")?.toString()} />
               <RadioGroup name="Goal" title="What matters most to your business?" options={["Improve power reliability", "Reduce energy costs", "Switch to cleaner energy"]} selected={goal} onChange={setGoal} />
               <RadioGroup name="Monthly spend" title="What is your monthly electricity spend?" options={["Below ₦500,000", "₦500,000 or more", "I’m not sure yet"]} selected={answers?.get("Monthly spend")?.toString()} />
+              <fieldset aria-describedby={paymentPreference === "instalments" ? "hero-financing-note" : undefined}>
+                <legend>How would you like to pay?</legend>
+                {Object.entries(paymentPreferences).map(([value, label]) => (
+                  <label key={value}><input type="radio" name="paymentPreference" value={value} required checked={paymentPreference === value} onChange={() => setPaymentPreference(value as PaymentPreference)} />{label}</label>
+                ))}
+                {paymentPreference === "instalments" ? <p id="hero-financing-note" className={styles.financingNote}>Spread the cost through our financing partner. Availability is subject to eligibility, credit approval and lender terms.</p> : null}
+                {errorFor("paymentPreference")}
+              </fieldset>
               <button className={styles.action} type="submit">Next <ArrowRight size={18} /></button>
             </form>
           ) : (

@@ -32,7 +32,7 @@ export const leadSchema = z.object({
   turnstileToken: z.string().optional(),
   hubspotTrackingCookie: z.string().optional(),
 }).superRefine((details, context) => {
-  if (details.context === "consultation" && isSolarService(details.serviceInterest) && !details.paymentPreference) {
+  if ((details.context === "consultation" || details.context === "hero") && isSolarService(details.serviceInterest) && !details.paymentPreference) {
     context.addIssue({ code: "custom", path: ["paymentPreference"], message: "Please select a payment preference, or choose advice if you are unsure." });
   }
 });
