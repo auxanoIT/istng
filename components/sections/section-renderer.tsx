@@ -17,6 +17,7 @@ import { PartnerLogoMarquee } from "@/components/sections/partner-logo-marquee";
 import { RichContent } from "@/components/sections/rich-content";
 import { ServiceGrid } from "@/components/sections/service-grid";
 import { ServiceShowcase } from "@/components/sections/service-showcase";
+import { SolarFinancingBanner } from "@/components/sections/solar-financing-banner";
 import { TestimonialRail } from "@/components/sections/testimonial-rail";
 import { TrustBanner } from "@/components/sections/trust-banner";
 import { ValueWeDeliver } from "@/components/sections/value-we-deliver";
@@ -91,7 +92,7 @@ export function SectionRenderer({
       case "trustBanner":
         return <TrustBanner key={key} section={section} />;
       case "networkMapSection":
-        if (homeOperationTeams) return <OperationTeams key={key} />;
+        if (homeOperationTeams) return <div key={key}><SolarFinancingBanner /><OperationTeams /></div>;
         return <NetworkMap key={key} section={section} />;
       case "caseStudyRail":
         return (
