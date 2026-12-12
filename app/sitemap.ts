@@ -51,6 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/industries", images: industries.map(industry => industry.heroImage.src) },
     { path: "/about", images: [aboutContent.hero.image, aboutContent.story.image, aboutContent.visionMission.image, aboutContent.collaboration.image] },
     { path: "/book-consultation", images: ["/image/value-we-deliver/planning.webp"] },
+    { path: "/solar-financing", images: ["/image/financing/smiling-homeowner.webp"] },
     { path: "/careers", images: ["/image/service-details/managed-services-monitoring.webp"] },
     { path: "/site-map" },
     { path: "/privacy" },

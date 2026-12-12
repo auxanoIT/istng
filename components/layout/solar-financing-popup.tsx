@@ -8,7 +8,7 @@ import { readAnalyticsConsent } from "@/lib/analytics-consent";
 import styles from "./solar-financing-popup.module.css";
 
 const STORAGE_KEY = "ist-solar-financing-dismissed-v1";
-const LINK = "/book-consultation?service=Solar%20Energy%20%26%20Power%20Solutions&payment=instalments";
+const LINK = "/solar-financing";
 
 export function SolarFinancingPopup() {
   const pathname = usePathname();
