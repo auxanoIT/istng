@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { typescriptLoader } from './helpers/load-typescript.mjs';
 
+const assessment = { contact:"WhatsApp", appliances:[{name:"Air conditioner",quantity:2,rating:"1.5 HP",custom:""}], help:false, backup:"8–12 hours",usage:"Day and night",property:"Duplex",state:"Lagos",area:"Lekki",levels:2,occupied:"Floor 1" };
 const details = {
   name: 'Website Test', company: 'Integration QA', email: 'visitor@example.test', phone: '08050274481',
   serviceInterest: 'Solar Energy & Power Solutions', message: 'Goal: Improve power reliability\nMonthly spend: Not sure', context: 'hero',
@@ -125,12 +126,14 @@ for (const context of ['hero', 'consultation', 'contact']) {
         },
         '@/lib/enquiry-email': { sendEnquiryEmails: async (_details, saved) => {
           assert.equal(saved, crm);
+          assert.equal(_details.message.includes("Location: Lekki, Lagos"), context !== "contact");
           return { notificationSent: stored, storedByEmail: stored, acknowledgementSent: stored };
         } },
       } });
       const route = load('app/api/lead/route.ts');
-      const response = await route.POST(new Request('https://istng.com/api/lead', { method: 'POST', body: JSON.stringify({ ...details, context, marketingConsent: true }) }));
+      const response = await route.POST(new Request('https://istng.com/api/lead', { method: 'POST', body: JSON.stringify({ ...details, context, marketingConsent: true, paymentPreference: "instalments", solar: assessment }) }));
       assert.equal(response.status, expected);
+      assert.equal(submitted.fields.find(f => f.name === "message").value.includes("2 × Air conditioner (1.5 HP)"), context !== "contact");
       assert.equal(submitted.portalId, '149809153');
       assert.equal(submitted.formId, context === 'hero' ? 'e6094f85-db77-4f49-848e-6202c5161114' : 'c71a1658-a193-490c-b7ce-6d1422887470');
       assert.equal(submitted.pageUri, context === 'hero' ? 'https://istng.com/' : 'https://istng.com/book-consultation');
@@ -152,4 +155,18 @@ test('invalid or unconsented submissions do not reach either provider', async ()
     assert.equal(response.status, 400);
   }
   assert.equal(attempts, 0);
+});
+
+test('solar assessment validates loads and building details', () => {
+  const { leadSchema } = typescriptLoader()('lib/schemas.ts');
+  const valid = solar => leadSchema.safeParse({ ...details, solar, paymentPreference: 'advice', marketingConsent: true }).success;
+  assert.equal(valid(assessment), true);
+  assert.equal(valid(undefined), false);
+  for (const patch of [
+    { appliances: [] }, { state: '  ' }, { levels: 0 },
+    { occupied: 'Floor 2' }, { property: 'Bungalow' },
+    ...[{ quantity: 0 }, { quantity: 1.5 }, { rating: '' }, { name: 'Other', custom: ' ' }]
+      .map(change => ({ appliances: [{ ...assessment.appliances[0], ...change }] })),
+  ]) assert.equal(valid({ ...assessment, ...patch }), false);
+  assert.equal(valid({ ...assessment, appliances: [], help: true, levels: 1, occupied: 'Ground floor', property: 'Bungalow' }), true);
 });

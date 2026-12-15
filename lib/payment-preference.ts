@@ -7,7 +7,7 @@ export const paymentPreferences = {
 export type PaymentPreference = keyof typeof paymentPreferences;
 
 export function isSolarService(service: string) {
-  return /solar|inverter|battery/i.test(service);
+  return /solar|inverter|battery|^energy solutions for /i.test(service);
 }
 
 export function paymentEnquiryLabel(preference?: PaymentPreference) {

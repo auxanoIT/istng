@@ -1,3 +1,4 @@
+import { solarSummary } from "@/lib/solar-assessment";
 import { NextResponse } from "next/server";
 
 import {
@@ -28,7 +29,13 @@ export async function POST(request: Request) {
 
   // A visitor may change services after selecting a solar payment preference.
   // Never label a non-solar enquiry as a financing request.
-  const details = { ...parsed.data, paymentPreference: (parsed.data.context === "consultation" || parsed.data.context === "hero") && isSolarService(parsed.data.serviceInterest) ? parsed.data.paymentPreference : undefined };
+  const { solar, paymentPreference, ...lead } = parsed.data;
+  const includeSolar = lead.context !== "contact" && isSolarService(lead.serviceInterest);
+  const details = {
+    ...lead,
+    paymentPreference: includeSolar ? paymentPreference : undefined,
+    message: includeSolar && solar ? [solarSummary(solar), lead.message].join("\n\n") : lead.message,
+  };
 
   const isHuman = await verifyTurnstile(parsed.data.turnstileToken);
 

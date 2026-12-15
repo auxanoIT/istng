@@ -1,5 +1,7 @@
 "use client";
 
+import { emptySolar } from "@/lib/solar-assessment";
+import { ContactMethod, SolarAssessment } from "@/components/forms/solar-assessment";
 import { useId, useRef, useState, useTransition } from "react";
 import { CalendarDays } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -76,6 +78,7 @@ export function LeadForm({
   const errorId = useId();
   const [selectedService, setSelectedService] = useState(initialService ?? serviceOptions?.[0] ?? "Select the service you need");
   const [paymentPreference, setPaymentPreference] = useState<PaymentPreference | "">(initialPaymentPreference ?? "");
+  const [solar, setSolar] = useState(emptySolar);
   const showPayment = showPaymentPreference && isSolarService(selectedService);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const fieldProps = (name: string) => ({
@@ -109,7 +112,8 @@ export function LeadForm({
       phone: formData.get("phone"),
       serviceInterest: formData.get("serviceInterest"),
       paymentPreference: showPayment ? formData.get("paymentPreference") || undefined : undefined,
-      message: formData.get("message"),
+      solar: showPayment ? solar : undefined,
+      message: showPayment ? "Additional information: " + (String(formData.get("message") || "").trim() || "None") : formData.get("message"),
       marketingConsent,
       context,
       turnstileToken,
@@ -222,6 +226,11 @@ export function LeadForm({
         onSubmit={(event) => {
           event.preventDefault();
           if (isPending || submissionInFlight.current || (redirectOnSuccess && status === "success")) return;
+          const invalid = showPayment && event.currentTarget.querySelector<HTMLInputElement | HTMLSelectElement>("[data-solar-assessment] :invalid:is(input,select)");
+          if (invalid) {
+            invalid.reportValidity();
+            return;
+          }
           const data = new FormData(event.currentTarget);
           submissionInFlight.current = true;
           startTransition(async () => {
@@ -310,7 +319,13 @@ export function LeadForm({
             name="serviceInterest"
             {...fieldProps("serviceInterest")}
             value={selectedService}
-            onChange={event => setSelectedService(event.target.value)}
+            onChange={event => {
+              setSelectedService(event.target.value);
+              if (!isSolarService(event.target.value)) {
+                setSolar(emptySolar);
+                setPaymentPreference("");
+              }
+            }}
             className="h-12 rounded-2xl border border-[color:color-mix(in_srgb,var(--brand-navy)_10%,transparent)] bg-[var(--color-cloud)] px-4 outline-none transition focus:border-[var(--color-electric)]"
           >
             {(serviceOptions ?? serviceInterests).map((item) => (
@@ -336,8 +351,13 @@ export function LeadForm({
           </label>
           {paymentPreference === "instalments" ? <p id={`${errorId}-financing-note`} className="text-xs leading-6 text-[var(--color-muted)]">Spread the cost through our financing partner. Availability is subject to eligibility, credit approval and lender terms.</p> : null}
         </div> : null}
+        {showPayment && <>
+          <SolarAssessment value={solar} onChange={setSolar} />
+          <ContactMethod value={solar} onChange={setSolar} />
+          {fieldError("solar")}
+        </>}
         <label className="grid gap-2 text-sm font-medium text-[var(--color-ink)] md:col-span-2">
-          Project brief
+          {showPayment ? "Additional information (optional)" : "Project brief"}
           <textarea
             name="message"
             {...fieldProps("message")}
@@ -346,9 +366,9 @@ export function LeadForm({
                 ? `I would like to discuss ${initialSection.toLowerCase()}.\n\nSite location:\nProject requirements:\nPreferred work window:\n`
                 : undefined)
             }
-            rows={6}
-            required
-            placeholder={messagePlaceholder}
+            rows={showPayment ? 3 : 6}
+            required={!showPayment}
+            placeholder={showPayment ? "Any special requirements or preferred installation dates?" : messagePlaceholder}
             className="rounded-[1.5rem] border border-[color:color-mix(in_srgb,var(--brand-navy)_10%,transparent)] bg-[var(--color-cloud)] px-4 py-4 outline-none transition focus:border-[var(--color-electric)]"
           />
           {fieldError("message")}
@@ -379,7 +399,7 @@ export function LeadForm({
           <span>
             I agree to receive email communication from Integrated Solutions Technology about my
             request and allow Integrated Solutions Technology to store and process my personal
-            data to respond to this submission.
+            data to respond to this submission. {showPayment && "You may also contact me using my preferred method."}
           </span>
         </label>
         {consentError ? (

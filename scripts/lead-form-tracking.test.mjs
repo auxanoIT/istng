@@ -74,6 +74,8 @@ function harness(context, fetch, gtag = 'record', attributeContactRedirect = fal
     vm.runInNewContext(code, {
       module: compiledModule, exports: compiledModule.exports,
       require: name => {
+        if (name === '@/components/forms/solar-assessment') return {};
+        if (name === 'next/navigation') return { useRouter: () => ({}) };
         if (name === 'react') return react;
         if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx };
         if (name === 'lucide-react') return { CalendarDays: 'icon' };

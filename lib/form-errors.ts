@@ -1,6 +1,7 @@
 type Issue = { path: PropertyKey[]; message: string; code?: string };
 
 const labels: Record<string, string> = {
+  solar: "solar assessment", paymentPreference: "payment preference",
   name: "full name", company: "company name", email: "email address",
   phone: "phone number", serviceInterest: "service focus", message: "project brief",
   companySize: "company size", locationBand: "location", supportTier: "support level",

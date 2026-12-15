@@ -1,5 +1,7 @@
 "use client";
 
+import { emptySolar } from "@/lib/solar-assessment";
+import { ContactMethod, SolarAssessment } from "@/components/forms/solar-assessment";
 import { ArrowDownRight, ArrowRight, X } from "lucide-react";
 import { useRef, useState } from "react";
 
@@ -21,6 +23,8 @@ const choices = [
 
 export function EnergyHero() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [solar, setSolar] = useState(emptySolar);
+  const [savedContact, setSavedContact] = useState<FormData>();
   const [step, setStep] = useState(1);
   const [goal, setGoal] = useState("");
   const [answers, setAnswers] = useState<FormData>();
@@ -41,7 +45,7 @@ export function EnergyHero() {
     const parsed = leadSchema.safeParse({
       name: contact.get("Name"), company: contact.get("Company"), email: contact.get("Email"),
       phone: contact.get("Phone"), marketingConsent: contact.get("consent") === "on",
-      serviceInterest: "Solar Energy & Power Solutions", message: summary, context: "hero",
+      serviceInterest: "Solar Energy & Power Solutions", solar, message: [summary, contact.get("Notes")].filter(Boolean).join("\n"), context: "hero",
       paymentPreference: paymentPreference || undefined,
       turnstileToken, hubspotTrackingCookie: getBrowserCookie("hubspotutk"),
     });
@@ -100,13 +104,16 @@ export function EnergyHero() {
                 return;
               }
               setStep(1);
-              setGoal(value);
+              setSolar(emptySolar);
+              setSavedContact(undefined);
+              setGoal(value === "Solar powered inverter system" ? "" : value);
               setAnswers(undefined);
               setPaymentPreference("");
               setStatus("idle");
               setFeedback("");
               setFieldErrors({});
               dialog.current?.showModal();
+              dialog.current?.scrollTo(0, 0);
             }}>
               {label} <ArrowDownRight size={18} aria-hidden="true" />
             </button>
@@ -117,8 +124,8 @@ export function EnergyHero() {
         onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
         <div className={styles.panel}>
           <button type="button" className={styles.close} aria-label="Close enquiry" onClick={() => dialog.current?.close()}><X /></button>
-          <p className={styles.progress}>{status === "success" ? "Enquiry received" : `Step ${step} of 2`}</p>
-          <h2 id="energy-enquiry-title">Let’s talk about your energy needs</h2>
+          <p className={styles.progress}>{status === "success" ? "Enquiry received" : `Step ${step} of 3`}</p>
+          <h2 id="energy-enquiry-title">{step === 2 ? "Appliances & installation" : step === 3 && status !== "success" ? "How can we reach you?" : "Let’s talk about your energy needs"}</h2>
           {status === "success" ? (
             <div role="status" className={styles.received}>
               <p>{feedback}</p>
@@ -133,7 +140,7 @@ export function EnergyHero() {
               dialog.current?.scrollTo(0, 0);
             }}>
               <RadioGroup name="Support" title="How can we help?" options={["I have a solution in mind", "Help me choose a solution"]} selected={answers?.get("Support")?.toString()} />
-              <RadioGroup name="Goal" title="What matters most to your business?" options={["Improve power reliability", "Reduce energy costs", "Switch to cleaner energy"]} selected={goal} onChange={setGoal} />
+              <RadioGroup name="Goal" title="What matters most to you?" options={["Improve power reliability", "Reduce energy costs", "Switch to cleaner energy"]} selected={goal} onChange={setGoal} />
               <RadioGroup name="Monthly spend" title="What is your monthly electricity spend?" options={["Below ₦500,000", "₦500,000 or more", "I’m not sure yet"]} selected={answers?.get("Monthly spend")?.toString()} />
               <fieldset aria-describedby={paymentPreference === "instalments" ? "hero-financing-note" : undefined}>
                 <legend>How would you like to pay?</legend>
@@ -145,22 +152,34 @@ export function EnergyHero() {
               </fieldset>
               <button className={styles.action} type="submit">Next <ArrowRight size={18} /></button>
             </form>
+          ) : step === 2 ? (
+            <form key="assessment" onSubmit={event => {
+              event.preventDefault();
+              setStep(3);
+              dialog.current?.scrollTo(0, 0);
+            }}>
+              <SolarAssessment value={solar} onChange={setSolar} />
+              <button className={styles.action} type="submit">Next <ArrowRight size={18} /></button>
+              <button className={styles.back} type="button" onClick={() => {setStep(1); dialog.current?.scrollTo(0, 0);}}>Back</button>
+            </form>
           ) : (
-            <form className={styles.contactForm} aria-busy={status === "sending"} onSubmit={(event) => {
+            <form key="contact" className={styles.contactForm} aria-busy={status === "sending"} onSubmit={(event) => {
               event.preventDefault();
               void submitEnquiry(event.currentTarget);
             }}>
-              <label>Your name<input name="Name" autoComplete="name" minLength={2} maxLength={150} aria-invalid={Boolean(fieldErrors.name)} required />{errorFor("name")}</label>
-              <label>Company / household<input name="Company" autoComplete="organization" minLength={2} maxLength={150} aria-invalid={Boolean(fieldErrors.company)} required />{errorFor("company")}</label>
-              <label>Email<input name="Email" type="email" autoComplete="email" aria-invalid={Boolean(fieldErrors.email)} required />{errorFor("email")}</label>
-              <label>Phone<input name="Phone" type="tel" autoComplete="tel" aria-invalid={Boolean(fieldErrors.phone)} required />{errorFor("phone")}</label>
-              <label className={styles.consent}><input name="consent" type="checkbox" required />
-                <span>I agree that Integrated Solutions Technology may store my details and contact me by email about this enquiry.</span>
+              <label>Your name<input name="Name" defaultValue={savedContact?.get("Name")?.toString()} autoComplete="name" minLength={2} maxLength={150} aria-invalid={Boolean(fieldErrors.name)} required />{errorFor("name")}</label>
+              <label>Company / household<input name="Company" defaultValue={savedContact?.get("Company")?.toString()} autoComplete="organization" minLength={2} maxLength={150} aria-invalid={Boolean(fieldErrors.company)} required />{errorFor("company")}</label>
+              <label>Email<input name="Email" defaultValue={savedContact?.get("Email")?.toString()} type="email" autoComplete="email" aria-invalid={Boolean(fieldErrors.email)} required />{errorFor("email")}</label>
+              <label>Phone<input name="Phone" defaultValue={savedContact?.get("Phone")?.toString()} type="tel" autoComplete="tel" aria-invalid={Boolean(fieldErrors.phone)} required />{errorFor("phone")}</label>
+              <ContactMethod value={solar} onChange={setSolar} />
+              <label>Additional information (optional)<textarea name="Notes" defaultValue={savedContact?.get("Notes")?.toString()} rows={3} className="rounded border border-[var(--brand-border)] p-2" /></label>
+              <label className={styles.consent}><input name="consent" type="checkbox" defaultChecked={savedContact?.has("consent")} required />
+                <span>I agree that Integrated Solutions Technology may store my details and contact me by email and my preferred method about this enquiry.</span>
               </label>
               {errorFor("marketingConsent")}
               <TurnstileField onVerify={setTurnstileToken} resetKey={verificationReset} />
-              <button className={styles.action} type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send enquiry"} <ArrowRight size={18} /></button>
-              <button className={styles.back} type="button" disabled={status === "sending"} onClick={() => { setStep(1); setFeedback(""); setFieldErrors({}); }}>Back</button>
+              <button className={styles.action} type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Request solar consultation"} <ArrowRight size={18} /></button>
+              <button className={styles.back} type="button" disabled={status === "sending"} onClick={event => { setSavedContact(new FormData(event.currentTarget.form!)); setTurnstileToken(""); setStep(2); dialog.current?.scrollTo(0, 0); setFeedback(""); setFieldErrors({}); }}>Back</button>
               {feedback && <p role="alert" className={styles.error}>{feedback}</p>}
             </form>
           )}

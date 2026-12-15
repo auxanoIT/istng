@@ -1,3 +1,4 @@
+import { solutionPillars } from "@/data/enterprise-solutions";
 import type { Metadata } from "next";
 import Image from "@/components/ui/site-image";
 import Link from "@/components/ui/site-link";
@@ -222,6 +223,8 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
       <section className="bg-[var(--brand-surface)] py-16 sm:py-24">
         <Container>
           <LeadForm
+            showPaymentPreference
+            serviceOptions={["Select the service you need", ...solutionPillars.map(pillar => pillar.label), "Multiple Services / Not Sure Yet"]}
             context="consultation"
             title={industry.formTitle}
             description={industry.formDescription}

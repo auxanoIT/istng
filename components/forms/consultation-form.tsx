@@ -15,7 +15,7 @@ export function ConsultationForm(props: Props) {
       showPaymentPreference
       redirectOnSuccess
       submitLabel="Request consultation"
-      messagePlaceholder="Tell us what you need, where your project is located and any preferred timeline. For solar, include the appliances or equipment you want to power."
+      messagePlaceholder="Tell us what you need, where your project is located and any preferred timeline."
       {...props}
       className="border-0 bg-transparent p-0 shadow-none"
       serviceOptions={[...new Set([
