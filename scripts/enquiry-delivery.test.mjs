@@ -27,6 +27,18 @@ test('notification and acknowledgement use the confirmed recipients and identity
   assert.deepEqual([...emails.notification.to], recipients);
   assert.equal(emails.notification.replyTo, details.email);
   assert.match(emails.notification.text, /Goal: Improve power reliability/);
+  assert.equal(typeof emails.notification.html, 'string');
+  assert.match(emails.notification.html, /<!DOCTYPE html>/);
+  assert.match(emails.notification.html, /Website Test/);
+  assert.match(emails.notification.html, /Integration QA/);
+  assert.match(emails.notification.html, /href="mailto:visitor@example\.test"/);
+  assert.match(emails.notification.html, /href="tel:08050274481"/);
+  assert.match(emails.notification.html, /Solar Energy &amp; Power Solutions/);
+  assert.match(emails.notification.html, /Homepage solar enquiry \(hero\)/);
+  assert.match(emails.notification.html, /Goal: Improve power reliability/);
+  const financing = buildEnquiryEmails({ ...details, paymentPreference: 'instalments' });
+  assert.match(financing.notification.html, /Financing requested/);
+  assert.match(financing.notification.html, /Instalment financing/);
   assert.equal(emails.acknowledgement.to, details.email);
   assert.equal(emails.acknowledgement.replyTo, 'ask@istng.com');
   assert.match(emails.acknowledgement.text, /26A Adeshina Street/);
@@ -39,12 +51,56 @@ test('notification and acknowledgement use the confirmed recipients and identity
   }
 });
 
+test('notification HTML renders structured solar assessment and notes without duplicating plain summary', () => {
+  const { buildEnquiryEmails } = mailHarness();
+  const solarEmail = buildEnquiryEmails({
+    ...details,
+    paymentPreference: 'instalments',
+    solar: { ...assessment, help: true },
+    notes: 'Please call before visiting.',
+    message: 'Solar project assessment\nLocation: Lekki, Lagos\n\nPlease call before visiting.',
+  });
+  assert.match(solarEmail.notification.html, /Solar Project Assessment/);
+  assert.match(solarEmail.notification.html, /Lekki, Lagos/);
+  assert.match(solarEmail.notification.html, /Duplex/);
+  assert.match(solarEmail.notification.html, /8–12 hours/);
+  assert.match(solarEmail.notification.html, /2 × Air conditioner \(1\.5 HP\)/);
+  assert.match(solarEmail.notification.html, /Customer needs help identifying loads\./);
+  assert.match(solarEmail.notification.html, /Please call before visiting\./);
+  assert.doesNotMatch(solarEmail.notification.html, /Solar project assessment/);
+});
+
 test('customer text is escaped in HTML and remains literal in the plain text version', () => {
   const { buildEnquiryEmails } = mailHarness();
-  const message = buildEnquiryEmails({ ...details, name: '<img src=x onerror=alert(1)>', serviceInterest: 'Power & <script>x</script>' });
+  const xss = '<img src=x onerror=alert(1)>';
+  const script = 'Power & <script>x</script>';
+  const attr = '" onclick="alert(1)';
+  const message = buildEnquiryEmails({
+    ...details,
+    name: xss,
+    company: `Acme ${attr}`,
+    email: `bad<script>@example.test ${attr}`,
+    phone: `08050274481 ${xss}`,
+    serviceInterest: script,
+    notes: `${xss} ${script}`,
+    message: `${xss} ${script}`,
+    solar: {
+      ...assessment,
+      area: xss,
+      state: script,
+      occupied: attr,
+      appliances: [{ name: 'Other', quantity: 1, custom: xss, rating: script }],
+    },
+  });
   assert.doesNotMatch(message.acknowledgement.html, /<script>|<img/);
   assert.match(message.acknowledgement.html, /&lt;img/);
   assert.match(message.acknowledgement.text, /<img src=x/);
+  assert.doesNotMatch(message.notification.html, /<script>|<img|" onclick=/);
+  assert.doesNotMatch(message.notification.html, /href="mailto:/);
+  assert.match(message.notification.html, /&lt;img/);
+  assert.match(message.notification.html, /&lt;script&gt;/);
+  assert.match(message.notification.html, /&quot; onclick=&quot;/);
+  assert.match(message.notification.text, /<img src=x/);
 });
 
 test('Zoho sends both messages over verified TLS with no external file or URL reads', async () => {
@@ -57,6 +113,9 @@ test('Zoho sends both messages over verified TLS with no external file or URL re
   assert.equal(mail.configurations[0].port, 465);
   assert.equal(mail.configurations[0].secure, true);
   assert.equal(mail.configurations[0].tls.minVersion, 'TLSv1.2');
+  assert.equal(typeof mail.sent[0].text, 'string');
+  assert.equal(typeof mail.sent[0].html, 'string');
+  assert.match(mail.sent[0].html, /<!DOCTYPE html>/);
   for (const message of mail.sent) {
     assert.equal(message.disableFileAccess, true);
     assert.equal(message.disableUrlAccess, true);
@@ -127,6 +186,8 @@ for (const context of ['hero', 'consultation', 'contact']) {
         '@/lib/enquiry-email': { sendEnquiryEmails: async (_details, saved) => {
           assert.equal(saved, crm);
           assert.equal(_details.message.includes("Location: Lekki, Lagos"), context !== "contact");
+          assert.deepEqual(_details.solar, context !== "contact" ? assessment : undefined);
+          assert.equal(_details.notes, details.message);
           return { notificationSent: stored, storedByEmail: stored, acknowledgementSent: stored };
         } },
       } });

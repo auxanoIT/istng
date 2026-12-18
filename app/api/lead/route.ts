@@ -34,6 +34,8 @@ export async function POST(request: Request) {
   const details = {
     ...lead,
     paymentPreference: includeSolar ? paymentPreference : undefined,
+    solar: includeSolar ? solar : undefined,
+    notes: lead.message,
     message: includeSolar && solar ? [solarSummary(solar), lead.message].join("\n\n") : lead.message,
   };
 
