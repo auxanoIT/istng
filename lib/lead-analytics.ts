@@ -71,6 +71,9 @@ function flush() {
 
 export function trackLead(formName: FormName) {
   try {
+    window.dispatchEvent(new Event("ist:enquiry-success"));
+  } catch { /* Optional advertising must never interrupt analytics or the form. */ }
+  try {
     if (readAnalyticsConsent() !== "accepted") return;
     expire();
     // Drop the newest event on overflow; preserve already queued submissions.
