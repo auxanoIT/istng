@@ -30,10 +30,13 @@ test("Meta requires opt-in and counts the financing journey once", () => {
   const {MetaPixel} = load("components/layout/meta-pixel.tsx");
   const {trackLead} = load("lib/lead-analytics.ts");
   window.gtag = ()=>{};
-  consent.persistAnalyticsConsent("accepted");
+  values.set("integrated_solutions_cookie_consent","accepted");
   MetaPixel();
   assert.equal(scripts.length,0);
-  consent.setMetaConsent(true);
+  consent.persistAnalyticsConsent("declined");
+  MetaPixel();
+  assert.equal(scripts.length,0);
+  consent.persistAnalyticsConsent("accepted");
   MetaPixel(); cleanup();
   MetaPixel(); cleanup();
   location.href = "https://istng.com/book-consultation?payment=instalments#project-enquiry";
@@ -45,7 +48,7 @@ test("Meta requires opt-in and counts the financing journey once", () => {
   assert.equal(scripts.length,1);
   assert.deepEqual(Array.from(window.fbq.queue,e=>e[2]),[false,undefined,"PageView","ViewContent","PageView","Lead"]);
   assert.doesNotMatch(JSON.stringify(window.fbq.queue),/instalments/);
-  consent.setMetaConsent(false);
+  consent.persistAnalyticsConsent("declined");
   location.pathname = "/";
   MetaPixel();
   trackLead("hero");

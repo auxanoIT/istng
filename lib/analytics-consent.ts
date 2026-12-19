@@ -1,19 +1,9 @@
-export const ANALYTICS_CONSENT_KEY = "integrated_solutions_cookie_consent";
+export const ANALYTICS_CONSENT_KEY = "integrated_solutions_cookie_consent_v2";
 export type AnalyticsConsent = "accepted" | "declined";
-export const META_CONSENT_KEY = "ist_meta_ads";
 
+// Earlier analytics-only approvals do not cover advertising.
 export function hasMetaConsent() {
-  try {
-    return readAnalyticsConsent() === "accepted" &&
-      Number(window.localStorage.getItem(META_CONSENT_KEY)) > Date.now();
-  } catch { return false; }
-}
-
-export function setMetaConsent(allowed: boolean) {
-  try {
-    if (allowed) window.localStorage.setItem(META_CONSENT_KEY, String(Date.now() + 365 * 86400000));
-    else window.localStorage.removeItem(META_CONSENT_KEY);
-  } catch { /* No persistent opt-in means no advertising tracking. */ }
+  return readAnalyticsConsent() === "accepted";
 }
 
 export function readAnalyticsConsent(): AnalyticsConsent | null {

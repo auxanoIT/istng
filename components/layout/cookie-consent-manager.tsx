@@ -9,7 +9,6 @@ import { TawkChat } from "@/components/layout/tawk-chat";
 
 import { persistAnalyticsConsent as persistConsent, readAnalyticsConsent as readConsent, type AnalyticsConsent as CookieConsent } from '@/lib/analytics-consent';
 import { trackContactClick } from '@/lib/lead-analytics';
-import { setMetaConsent } from "@/lib/analytics-consent";
 import { MetaPixel } from "./meta-pixel";
 
 function GoogleAnalytics() {
@@ -61,7 +60,6 @@ function TrackingScripts() {
 }
 
 export function CookieConsentManager() {
-  const [ads, setAds] = useState(false);
   const [consent, setConsent] = useState<CookieConsent | null | undefined>();
 
   useEffect(() => {
@@ -69,7 +67,6 @@ export function CookieConsentManager() {
   }, []);
 
   function handleAccept() {
-    setMetaConsent(ads);
     persistConsent("accepted");
     setConsent("accepted");
   }
@@ -92,17 +89,12 @@ export function CookieConsentManager() {
           <div className="max-w-3xl">
             <p className="text-sm font-semibold">Cookie privacy</p>
             <p className="mt-2 text-sm leading-6 text-white/72">
-              We use optional analytics and Tawk.to live chat. Accept to enable
-              these additional features, or decline to browse without them.
+              We use optional cookies for analytics, live chat and personalised Facebook and Instagram ads. Meta Pixel helps us measure visits and enquiries.
               {" "}<a href="/privacy" className="underline">Privacy &amp; cookies</a>
             </p>
-            <label className="mt-2 flex items-start gap-2 text-sm">
-              <input type="checkbox" className="mt-1" checked={ads} onChange={event => setAds(event.target.checked)} />
-              Also allow Meta Pixel to measure visits and enquiries and personalise Facebook and Instagram ads.
-            </label>
           </div>
           <div className="flex shrink-0 gap-3">
-            <button type="button" onClick={() => { setMetaConsent(false); persistConsent("declined"); setConsent("declined"); }} className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/16 px-5 text-sm font-semibold text-white transition hover:border-white/34 hover:bg-white/8">
+            <button type="button" onClick={() => { persistConsent("declined"); setConsent("declined"); }} className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/16 px-5 text-sm font-semibold text-white transition hover:border-white/34 hover:bg-white/8">
               Decline
             </button>
             <button type="button" onClick={handleAccept} className="inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--brand-orange)] px-5 text-sm font-semibold text-[var(--brand-navy)] transition hover:bg-[var(--brand-orange-hover)]">
