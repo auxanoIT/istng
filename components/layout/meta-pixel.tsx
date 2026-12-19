@@ -6,6 +6,7 @@ import { hasMetaConsent } from "@/lib/analytics-consent";
 
 const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "1878297056810199";
 type Pixel = ((...args: unknown[]) => void) & {
+  disablePushState?: boolean;
   queue: unknown[][];
   callMethod?: (...args: unknown[]) => void;
 };
@@ -27,6 +28,8 @@ function startPixel(id: string) {
       if (queue.callMethod) queue.callMethod.apply(queue, args);
       else queue.queue.push(args);
     }, { queue: [] as unknown[][], loaded: true, version: "2.0" });
+    // Next.js route changes are tracked explicitly below.
+    queue.disablePushState = true;
     window.fbq = window._fbq = queue;
     const script = document.createElement("script");
     script.async = true;
