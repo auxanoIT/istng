@@ -39,10 +39,15 @@ export async function POST(request: Request) {
     message: includeSolar && solar ? [solarSummary(solar), lead.message].join("\n\n") : lead.message,
   };
 
-  const isHuman = await verifyTurnstile(parsed.data.turnstileToken);
+  let isHuman: boolean;
+  try {
+    isHuman = await verifyTurnstile(parsed.data.turnstileToken);
+  } catch {
+    return NextResponse.json({ error: "Verification is temporarily unavailable. Please try again or contact us directly." }, { status: 503 });
+  }
 
   if (!isHuman) {
-    return NextResponse.json({ error: "Bot verification failed." }, { status: 400 });
+    return NextResponse.json({ error: "Verification failed. Please complete the check again and resubmit." }, { status: 400 });
   }
 
   const hubSpotSuccess = await submitToHubSpot({

@@ -41,6 +41,7 @@ export async function verifyTurnstile(token?: string) {
 
   const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
     method: "POST",
+    signal: AbortSignal.timeout(8_000),
     headers: {
       "Content-Type": "application/x-www-form-urlencoded",
     },
@@ -50,6 +51,7 @@ export async function verifyTurnstile(token?: string) {
     }),
   });
 
+  if (!response.ok) throw new Error("Verification service unavailable");
   const result = (await response.json()) as { success?: boolean };
   return Boolean(result.success);
 }

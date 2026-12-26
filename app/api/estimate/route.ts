@@ -23,10 +23,15 @@ export async function POST(request: Request) {
     );
   }
 
-  const isHuman = await verifyTurnstile(parsed.data.turnstileToken);
+  let isHuman: boolean;
+  try {
+    isHuman = await verifyTurnstile(parsed.data.turnstileToken);
+  } catch {
+    return NextResponse.json({ error: "Verification is temporarily unavailable. Please try again or contact us directly." }, { status: 503 });
+  }
 
   if (!isHuman) {
-    return NextResponse.json({ error: "Bot verification failed." }, { status: 400 });
+    return NextResponse.json({ error: "Verification failed. Please complete the check again and resubmit." }, { status: 400 });
   }
 
   const config = await getEstimatorConfig();
