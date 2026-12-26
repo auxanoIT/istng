@@ -79,14 +79,14 @@ export function PartnerLogoMarquee({ staticDisplay = false }: { staticDisplay?: 
   const syncMobileScrollState = useCallback(() => {
     const scroller = mobileScrollerRef.current;
 
-    if (!scroller) {
+    if (!scroller || scroller.clientWidth < 1) {
       return;
     }
 
     const maxScrollLeft = scroller.scrollWidth - scroller.clientWidth;
-    const nextPageCount = Math.max(
-      1,
-      Math.ceil(scroller.scrollWidth / scroller.clientWidth),
+    const nextPageCount = Math.min(
+      partnerLogos.length,
+      Math.max(1, Math.ceil(scroller.scrollWidth / scroller.clientWidth)),
     );
     const nextActivePage =
       maxScrollLeft > 0
