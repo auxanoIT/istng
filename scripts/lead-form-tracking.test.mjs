@@ -455,7 +455,7 @@ for (const scenario of ['invalid-token', 'expired-token', 'provider-rejection', 
     assert.equal(h.message().props.role, success ? 'status' : 'alert');
     if (scenario.endsWith('token')) {
       assert.equal(calls.length, 1);
-      assert.match(h.message().props.children, /Bot verification failed/);
+      assert.match(h.message().props.children, /Verification failed.*complete the check again/i);
     }
   });
 }
@@ -468,7 +468,7 @@ test('actual /api/lead rejects a missing token and malformed payload before prov
     serviceInterest: 'Smart Hands', message: 'A test project brief.', marketingConsent: true, context: 'contact' };
   const missing = await h.api(body);
   assert.equal(missing.status, 400);
-  assert.equal((await missing.json()).error, 'Bot verification failed.');
+  assert.match((await missing.json()).error, /Verification failed.*complete the check again/i);
   const invalid = await h.api({ ...body, email: 'invalid' });
   assert.equal(invalid.status, 400);
   assert.ok((await invalid.json()).fieldErrors.email);
