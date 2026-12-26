@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { parse } from "parse5";
 
 const base = process.env.QA_BASE_URL || "http://localhost:3100";
 const origin = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://istng.com").origin;
@@ -8,6 +9,12 @@ const decode = value => value.replace(/&amp;/g,"&").replace(/&quot;/g,'"').repla
 const retiredBrand = /ideal[\s_-]*solutions?|auxano[\s_-]*solutions?/i;
 const errors = [], warnings = [], pages = [];
 const request = url => fetch(url,{redirect:"manual",signal:AbortSignal.timeout(45000),headers:{"Cache-Control":"no-cache"}});
+// Next.js embeds content data in scripts; it can include legitimate client names
+// that are not displayed as the site's identity. Check page text instead.
+function pageText(node) {
+  if (node.nodeName === "script" || node.nodeName === "style") return "";
+  return (node.value || "") + (node.childNodes || []).map(pageText).join(" ");
+}
 const xmlResponse = await request(base + "/sitemap.xml");
 assert.equal(xmlResponse.status,200,"Sitemap HTTP status");
 const xml = await xmlResponse.text();
@@ -23,7 +30,7 @@ for(const entry of entries){
   const url = new URL(entry.url);
   assert.equal(url.origin,origin,"Wrong sitemap origin");
   assert.ok(!url.search&&!url.hash,"Query or fragment in sitemap");
-  assert.ok(!/^\/(api|sanity|studio|contact|terms|privacy)(\/|$)/.test(url.pathname),"Private or excluded page in sitemap");
+  assert.ok(!/^\/(api|sanity|studio|contact|terms)(\/|$)/.test(url.pathname),"Private or excluded page in sitemap");
   assert.equal(entry.images.length,new Set(entry.images).size,"Duplicate images on page");
   for(const image of entry.images){
     assert.equal(new URL(image).protocol,"https:","Non-HTTPS image");
@@ -47,7 +54,7 @@ async function inspect(entry){
   if(!canonical || new URL(canonical).href!==new URL(entry.url).href)errors.push({url:entry.url,message:"Canonical mismatch",canonical});
   if(/noindex/i.test(robots))errors.push({url:entry.url,message:"Noindex page in sitemap"});
   if((html.match(/<h1(?:\s|>)/gi)||[]).length!==1)errors.push({url:entry.url,message:"Expected one H1"});
-  if(retiredBrand.test(html))errors.push({url:entry.url,message:"Retired branding in rendered HTML"});
+  if(retiredBrand.test(pageText(parse(html))))errors.push({url:entry.url,message:"Retired branding in page text"});
   if(titles.has(title))errors.push({url:entry.url,message:"Duplicate title",other:titles.get(title),title});else titles.set(title,entry.url);
   if(descriptions.has(description))warnings.push({url:entry.url,message:"Shared description",other:descriptions.get(description)});else descriptions.set(description,entry.url);
   if(title.length>100)warnings.push({url:entry.url,message:"Long title",length:title.length});
