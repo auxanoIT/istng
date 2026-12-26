@@ -127,7 +127,7 @@ export function LeadForm({
       setEmailError(details.fieldErrors.email ?? "");
       setConsentError(details.fieldErrors.marketingConsent ?? "");
       setStatus("error");
-      setMessage("Please correct the fields marked above and submit again.");
+      setMessage(details.error || "Please check the form and submit again.");
       const first = formRef.current?.elements.namedItem(Object.keys(details.fieldErrors)[0]);
       if (first instanceof HTMLElement) first.focus();
       return;
